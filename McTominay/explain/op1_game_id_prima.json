@@ -1,0 +1,76 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "McTominay.Matches",
+    "parsedQuery": {
+      "game_id": { "$eq": 2478605 }
+    },
+    "indexFilterSet": false,
+    "queryHash": "DAAA555B",
+    "planCacheShapeHash": "DAAA555B",
+    "planCacheKey": "F3585203",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 222,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": { "game_id": { "$eq": 2478605 } },
+      "nss": "McTominay.Matches",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 94,
+    "executionTimeMicros": 94532,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 88958,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": { "game_id": { "$eq": 2478605 } },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 73,
+      "works": 88959,
+      "advanced": 1,
+      "needTime": 88957,
+      "needYield": 0,
+      "saveState": 5,
+      "restoreState": 5,
+      "isEOF": 1,
+      "nss": "McTominay.Matches",
+      "direction": "forward",
+      "docsExamined": 88958,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "199F7ACC965022891708D6B29643852189CA259CEE85E397368B224C6F598B94",
+  "command": {
+    "find": "Matches",
+    "filter": { "game_id": 2478605 },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "McTominay"
+  },
+  "serverInfo": {
+    "host": "BCTheKingPC",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

@@ -1,0 +1,119 @@
+[
+  {
+    game_id: 3844750,
+    date: 2022-08-21T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 4 },
+    away_club: { name: 'AC Monza', goals: 0 },
+    events: [
+      {
+        game_event_id: '447b91971f972a772d98965511e29b76',
+        minute: 35,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Long distance kick, 2. Goal of the Season Assist: , Pass, 1. Assist of the Season',
+        player_assist_id: 181136
+      }
+    ]
+  },
+  {
+    game_id: 3844813,
+    date: 2022-10-01T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 3 },
+    away_club: { name: 'Torino FC', goals: 1 },
+    events: [
+      {
+        game_event_id: '0266a35f586b7d81b32d7e32b604a094',
+        minute: 37,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Left-footed shot, 5. Goal of the Season Assist: , Pass, 4. Assist of the Season',
+        player_assist_id: 181136
+      }
+    ]
+  },
+  {
+    game_id: 3844853,
+    date: 2022-10-29T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 4 },
+    away_club: { name: 'US Sassuolo', goals: 0 },
+    events: [
+      {
+        game_event_id: '122a3c006a2e460379c0294bcf531547',
+        minute: 36,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Right-footed shot, 6. Goal of the Season Assist: , Pass, 5. Assist of the Season',
+        player_assist_id: 87884
+      }
+    ]
+  },
+  {
+    game_id: 3844911,
+    date: 2023-01-13T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 5 },
+    away_club: { name: 'Juventus FC', goals: 1 },
+    events: [
+      {
+        game_event_id: '089d754f1961c86e0e226c0136c7e2c7',
+        minute: 39,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Right-footed shot, 7. Goal of the Season Assist: , Pass, 4. Assist of the Season',
+        player_assist_id: 401923
+      }
+    ]
+  },
+  {
+    game_id: 3844953,
+    date: 2023-02-12T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 3 },
+    away_club: { name: 'US Cremonese', goals: 0 },
+    events: [
+      {
+        game_event_id: 'd6220b4bddc066486cf48dba759843c6',
+        minute: 22,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Right-footed shot, 9. Goal of the Season Assist: Without assist'
+      }
+    ]
+  },
+  {
+    game_id: 3844993,
+    date: 2023-03-11T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 2 },
+    away_club: { name: 'Atalanta BC', goals: 0 },
+    events: [
+      {
+        game_event_id: '3b79b2ee994043b0a1a4160046a165e9',
+        minute: 60,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Counter attack goal, 11. Goal of the Season Assist: , Pass, 5. Assist of the Season',
+        player_assist_id: 401923
+      }
+    ]
+  },
+  {
+    game_id: 3911726,
+    date: 2022-10-12T00:00:00.000Z,
+    home_club: { name: 'SSC Napoli', goals: 4 },
+    away_club: { name: 'Ajax Amsterdam', goals: 2 },
+    events: [
+      {
+        game_event_id: '9f49cbfab55f35d087d18ab2c74927dc',
+        minute: 62,
+        type: 'Goals',
+        club_id: 6195,
+        player_id: 502670,
+        description: 'Penalty, 2. Tournament Goal Assist: Handball by'
+      }
+    ]
+  }
+]

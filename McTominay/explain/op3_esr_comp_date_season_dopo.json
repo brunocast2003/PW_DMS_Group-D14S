@@ -1,0 +1,148 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "McTominay.Matches",
+    "parsedQuery": {
+      "$and": [
+        { "competition_id": { "$eq": "IT1" } },
+        { "season": { "$gte": 2020 } }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "72850EAA",
+    "planCacheShapeHash": "72850EAA",
+    "planCacheKey": "FA4163C0",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 332,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "McTominay.Matches",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "McTominay.Matches",
+        "keyPattern": {
+          "competition_id": 1,
+          "date": -1,
+          "season": 1
+        },
+        "indexName": "competition_id_1_date_-1_season_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "competition_id": [],
+          "date": [],
+          "season": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "competition_id": [
+            "[\"IT1\", \"IT1\"]"
+          ],
+          "date": ["[MaxKey, MinKey]"],
+          "season": ["[2020, inf]"]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2280,
+    "executionTimeMillis": 6,
+    "executionTimeMicros": 6036,
+    "totalKeysExamined": 3095,
+    "totalDocsExamined": 2280,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 2280,
+      "executionTimeMillisEstimate": 2,
+      "works": 3095,
+      "advanced": 2280,
+      "needTime": 814,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "McTominay.Matches",
+      "docsExamined": 2280,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 2280,
+        "executionTimeMillisEstimate": 0,
+        "works": 3095,
+        "advanced": 2280,
+        "needTime": 814,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "McTominay.Matches",
+        "keyPattern": {
+          "competition_id": 1,
+          "date": -1,
+          "season": 1
+        },
+        "indexName": "competition_id_1_date_-1_season_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "competition_id": [],
+          "date": [],
+          "season": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "competition_id": [
+            "[\"IT1\", \"IT1\"]"
+          ],
+          "date": ["[MaxKey, MinKey]"],
+          "season": ["[2020, inf]"]
+        },
+        "keysExamined": 3095,
+        "seeks": 815,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "A9CCEE4EE2D39DA769BD9EBD2C7D1074563D42EF6D5FD19D5F0E4A6526E23675",
+  "command": {
+    "find": "Matches",
+    "filter": {
+      "competition_id": "IT1",
+      "season": { "$gte": 2020 }
+    },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "McTominay"
+  },
+  "serverInfo": {
+    "host": "BCTheKingPC",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

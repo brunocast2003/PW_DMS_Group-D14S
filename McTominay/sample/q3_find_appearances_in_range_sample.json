@@ -1,0 +1,182 @@
+[
+  {
+    game_id: 3838267,
+    player_id: 410708,
+    player_name: 'Pascal Struijk',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838262,
+    player_id: 480116,
+    player_name: 'Lloyd Kelly',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838266,
+    player_id: 241641,
+    player_name: 'Bernardo Silva',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 87,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838267,
+    player_id: 542586,
+    player_name: 'Illan Meslier',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838262,
+    player_id: 260827,
+    player_name: 'Joachim Andersen',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838271,
+    player_id: 16306,
+    player_name: 'Casemiro',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838267,
+    player_id: 520624,
+    player_name: 'Bruno Guimarães',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838262,
+    player_id: 258889,
+    player_name: 'Dominic Solanke',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838266,
+    player_id: 88755,
+    player_name: 'Kevin De Bruyne',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838263,
+    player_id: 433177,
+    player_name: 'Bukayo Saka',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838266,
+    player_id: 485706,
+    player_name: 'Amadou Onana',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838264,
+    player_id: 186644,
+    player_name: 'Mohamed Elyounoussi',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838266,
+    player_id: 418560,
+    player_name: 'Erling Haaland',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838263,
+    player_id: 423744,
+    player_name: 'Billy Gilmour',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838266,
+    player_id: 173504,
+    player_name: 'James Tarkowski',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838263,
+    player_id: 209212,
+    player_name: 'Solly March',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 76,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838262,
+    player_id: 469781,
+    player_name: 'Marcos Senesi',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838267,
+    player_id: 95810,
+    player_name: 'Kieran Trippier',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838262,
+    player_id: 684210,
+    player_name: 'Jaidon Anthony',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 80,
+    yellow_cards: 1,
+    red_cards: 0
+  },
+  {
+    game_id: 3838263,
+    player_id: 435338,
+    player_name: 'Gabriel',
+    date: 2022-12-31T00:00:00.000Z,
+    minutes_played: 90,
+    yellow_cards: 1,
+    red_cards: 0
+  }
+]

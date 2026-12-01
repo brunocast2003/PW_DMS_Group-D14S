@@ -1,0 +1,161 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "McTominay.Player_Stats",
+    "parsedQuery": {
+      "$and": [
+        { "player_id": { "$eq": 502670 } },
+        { "goals": { "$gte": 1 } }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "1BC66111",
+    "planCacheShapeHash": "1BC66111",
+    "planCacheKey": "69FFFF6F",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 228,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 10,
+      "inputStage": {
+        "stage": "FETCH",
+        "nss": "McTominay.Player_Stats",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "McTominay.Player_Stats",
+          "keyPattern": {
+            "player_id": 1,
+            "date": -1,
+            "goals": -1
+          },
+          "indexName": "player_id_1_date_-1_goals_-1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "player_id": [],
+            "date": [],
+            "goals": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "player_id": ["[502670, 502670]"],
+            "date": ["[MaxKey, MinKey]"],
+            "goals": ["[inf, 1]"]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10,
+    "executionTimeMillis": 0,
+    "executionTimeMicros": 433,
+    "totalKeysExamined": 23,
+    "totalDocsExamined": 10,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 0,
+      "works": 24,
+      "advanced": 10,
+      "needTime": 13,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 10,
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 0,
+        "works": 23,
+        "advanced": 10,
+        "needTime": 13,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "nss": "McTominay.Player_Stats",
+        "docsExamined": 10,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 10,
+          "executionTimeMillisEstimate": 0,
+          "works": 23,
+          "advanced": 10,
+          "needTime": 13,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "nss": "McTominay.Player_Stats",
+          "keyPattern": {
+            "player_id": 1,
+            "date": -1,
+            "goals": -1
+          },
+          "indexName": "player_id_1_date_-1_goals_-1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "player_id": [],
+            "date": [],
+            "goals": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "player_id": ["[502670, 502670]"],
+            "date": ["[MaxKey, MinKey]"],
+            "goals": ["[inf, 1]"]
+          },
+          "keysExamined": 23,
+          "seeks": 14,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "AB90C40799D2A689445D590964EB82B10222B78B0B6064A2FAA8D00BCA76E217",
+  "command": {
+    "find": "Player_Stats",
+    "filter": {
+      "player_id": 502670,
+      "goals": { "$gte": 1 }
+    },
+    "skip": 0,
+    "limit": 10,
+    "maxTimeMS": 60000,
+    "$db": "McTominay"
+  },
+  "serverInfo": {
+    "host": "BCTheKingPC",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

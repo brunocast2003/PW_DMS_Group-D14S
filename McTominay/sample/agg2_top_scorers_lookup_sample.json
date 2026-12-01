@@ -1,0 +1,62 @@
+[
+  {
+    player_name: 'Victor Osimhen',
+    total_goals: 26,
+    total_assists: 3,
+    player_id: 401923
+  },
+  {
+    player_name: 'Lautaro Martínez',
+    total_goals: 21,
+    total_assists: 3,
+    player_id: 406625
+  },
+  {
+    player_name: 'Boulaye Dia',
+    total_goals: 16,
+    total_assists: 5,
+    player_id: 626913
+  },
+  {
+    player_name: 'Rafael Leão',
+    total_goals: 15,
+    total_assists: 5,
+    player_id: 357164
+  },
+  {
+    player_name: "M'Bala Nzola",
+    total_goals: 13,
+    total_assists: 2,
+    player_id: 354814
+  },
+  {
+    player_name: 'Ademola Lookman',
+    total_goals: 13,
+    total_assists: 2,
+    player_id: 406040
+  },
+  {
+    player_name: 'Olivier Giroud',
+    total_goals: 13,
+    total_assists: 1,
+    player_id: 82442
+  },
+  {
+    player_name: 'Khvicha Kvaratskhelia',
+    total_goals: 12,
+    total_assists: 7,
+    player_id: 502670
+  },
+  {
+    player_name: 'Domenico Berardi',
+    total_goals: 12,
+    total_assists: 4,
+    player_id: 177843
+  },
+  {
+    player_name: 'Ciro Immobile',
+    total_goals: 12,
+    total_assists: 2,
+    player_id: 105521
+  }
+]

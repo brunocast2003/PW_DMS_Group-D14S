@@ -1,0 +1,9 @@
+[
+  { total_goals: 117, minute_bucket_start: 0 },
+  { total_goals: 138, minute_bucket_start: 15 },
+  { total_goals: 149, minute_bucket_start: 30 },
+  { total_goals: 186, minute_bucket_start: 45 },
+  { total_goals: 149, minute_bucket_start: 60 },
+  { total_goals: 147, minute_bucket_start: 75 },
+  { total_goals: 88, minute_bucket_start: 90 }
+]

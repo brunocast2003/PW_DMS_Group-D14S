@@ -1,0 +1,82 @@
+[
+  {
+    game_id: 4621074,
+    season: 2025,
+    date: 2026-05-11T00:00:00.000Z,
+    attendance: 45000,
+    home_club: { name: 'SSC Napoli', goals: 2 },
+    away_club: { name: 'Bologna Football Club 1909', goals: 3 }
+  },
+  {
+    game_id: 4621073,
+    season: 2025,
+    date: 2026-05-10T00:00:00.000Z,
+    attendance: 73498,
+    home_club: { name: 'AC Milan', goals: 2 },
+    away_club: { name: 'Atalanta BC', goals: 3 }
+  },
+  {
+    game_id: 4621065,
+    season: 2025,
+    date: 2026-05-04T00:00:00.000Z,
+    attendance: 61307,
+    home_club: { name: 'Associazione Sportiva Roma', goals: 4 },
+    away_club: { name: 'ACF Fiorentina', goals: 0 }
+  },
+  {
+    game_id: 4621051,
+    season: 2025,
+    date: 2026-04-24T00:00:00.000Z,
+    attendance: 47000,
+    home_club: { name: 'SSC Napoli', goals: 4 },
+    away_club: { name: 'US Cremonese', goals: 0 }
+  },
+  {
+    game_id: 4621036,
+    season: 2025,
+    date: 2026-04-17T00:00:00.000Z,
+    attendance: 74209,
+    home_club: { name: 'Inter Milan', goals: 3 },
+    away_club: { name: 'Cagliari Calcio', goals: 0 }
+  },
+  {
+    game_id: 4621031,
+    season: 2025,
+    date: 2026-04-11T00:00:00.000Z,
+    attendance: 74675,
+    home_club: { name: 'AC Milan', goals: 0 },
+    away_club: { name: 'Udinese Calcio', goals: 3 }
+  },
+  {
+    game_id: 4621033,
+    season: 2025,
+    date: 2026-04-10T00:00:00.000Z,
+    attendance: 60075,
+    home_club: { name: 'Associazione Sportiva Roma', goals: 3 },
+    away_club: { name: 'Pisa Sporting Club', goals: 0 }
+  },
+  {
+    game_id: 4621016,
+    season: 2025,
+    date: 2026-04-05T00:00:00.000Z,
+    attendance: 75267,
+    home_club: { name: 'Inter Milan', goals: 5 },
+    away_club: { name: 'Associazione Sportiva Roma', goals: 2 }
+  },
+  {
+    game_id: 4621012,
+    season: 2025,
+    date: 2026-03-21T00:00:00.000Z,
+    attendance: 73043,
+    home_club: { name: 'AC Milan', goals: 3 },
+    away_club: { name: 'Torino FC', goals: 2 }
+  },
+  {
+    game_id: 4620980,
+    season: 2025,
+    date: 2026-03-01T00:00:00.000Z,
+    attendance: 65870,
+    home_club: { name: 'Associazione Sportiva Roma', goals: 3 },
+    away_club: { name: 'Juventus FC', goals: 3 }
+  }
+]
