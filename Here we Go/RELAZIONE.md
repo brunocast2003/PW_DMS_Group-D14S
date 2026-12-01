@@ -34,8 +34,7 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 ## **Relazione 1**
 
 * **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
-* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**   
-* **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
+* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
 * - scheda completa del calciatore in una sola lettura  
 * - OP2, andamento delle quotazioni nel tempo  
@@ -63,8 +62,7 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 ## **Relazione 2**
 
 * **Cardinalità:** (1:1) club →  stadio; (1:1)  club → blocco di statistiche di rosa (`squad_stats`).   
-* **Scelta**: **Embedding**: in `clubs` annidiamo `stadium` (nome, capacity, lat, lon) e `squad_stats` (size, età media, stranieri, ecc.). Nessuna collezione `stadiums` separata.   
-* **Alternativa scartata (eventuale)**: Collezione `stadiums` con `stadium_id` referenziato da `clubs`, oppure solo coordinate in campi piatti. Scartata perché la scheda club si legge quasi sempre insieme allo stadio e alle stats di rosa.   
+* **Scelta**: **Embedding**: in `clubs` annidiamo `stadium` (nome, capacity, lat, lon) e `squad_stats` (size, età media, stranieri, ecc.). Nessuna collezione `stadiums` separata.  **Alternativa scartata (eventuale)**: Collezione `stadiums` con `stadium_id` referenziato da `clubs`, oppure solo coordinate in campi piatti. Scartata perché la scheda club si legge quasi sempre insieme allo stadio e alle stats di rosa.   
 * **Operazioni che motivano la scelta:**  
 * - OP5, scheda club completa in una `find`  
 * - OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
@@ -94,8 +92,7 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 ## **Relazione 3**
 
 * **Cardinalità:** (1:1) player →  `club` , il club\_id si collega con l’id della squadra  
-* **Scelta: Ibrido** tra i 2 oggetti Players e Clubs, nell’oggetto player abbiamo l’id della squadra attuale ed il nome del club (accesso più frequente), l’id ci serve come collegamento per ulteriori info sul club corrente.  
-* **Alternativa scartata (eventuale):** Aggiungere altre info del club corrente all’oggetto player, Scartata perché le info ulteriori si sarebbero duplicate per ogni giocatore che gioca nella stessa squadra.  
+* **Scelta: Ibrido** tra i 2 oggetti Players e Clubs, nell’oggetto player abbiamo l’id della squadra attuale ed il nome del club (accesso più frequente), l’id ci serve come collegamento per ulteriori info sul club corrente. **Alternativa scartata (eventuale):** Aggiungere altre info del club corrente all’oggetto player, Scartata perché le info ulteriori si sarebbero duplicate per ogni giocatore che gioca nella stessa squadra.  
 * **Operazioni che motivano la scelta:**  
 * - il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
 * - capire la squadra attuale senza un `$lookup.`  
@@ -171,9 +168,9 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * Pattern su competition\_id (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
 
 
-**Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è (Here we Go\\schema\\error\_message\_club\_insert.txt).
+* **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è (Here we Go\\schema\\error\_message\_club\_insert.txt).
 
-**Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
+* **Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
 
 # **4\. CRUD (max 80 parole)**
 
