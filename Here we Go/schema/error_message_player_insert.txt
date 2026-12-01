@@ -1,0 +1,74 @@
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: 9999,
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'properties',
+        propertiesNotSatisfied: [
+          {
+            propertyName: 'bio',
+            details: [
+              {
+                operatorName: 'properties',
+                propertiesNotSatisfied: [
+                  {
+                    propertyName: 'height_in_cm',
+                    details: [
+                      {
+                        operatorName: 'minimum',
+                        specifiedAs: { minimum: 140 },
+                        reason: 'comparison failed',
+                        consideredValue: 1
+                      }
+                    ]
+                  },
+                  {
+                    propertyName: 'foot',
+                    details: [
+                      {
+                        operatorName: 'enum',
+                        specifiedAs: { enum: [ 'left', 'right', 'both', null ] },
+                        reason: 'value was not found in enum',
+                        consideredValue: 'ambidestro'
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            propertyName: 'transfers_history',
+            details: [
+              {
+                operatorName: 'items',
+                reason: 'At least one item did not match the sub-schema',
+                itemIndex: 0,
+                details: [
+                  {
+                    operatorName: 'properties',
+                    propertiesNotSatisfied: [
+                      {
+                        propertyName: 'fee_eur',
+                        details: [
+                          {
+                            operatorName: 'minimum',
+                            specifiedAs: { minimum: 0 },
+                            reason: 'comparison failed',
+                            consideredValue: -50000
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+# **Relazione – Here we Go** 
+
+Componenti: \[Carlo Longobardo, IE22700270\], \[Alessandro Tedesco, IE22700147\]
+
+**Indice**
+
+* Dominio e applicazione  
+* 1\. Operazioni e workload  
+* 2\. Modellazione  
+* 3\. Validazione  
+* 4\. CRUD  
+* 5\. Indici  
+* 6\. Query e aggregation  
+* 7\. Riflessione critica e uso dell'AI
+
+# **Dominio e applicazione (max 150 parole)**
+
+Il dominio applicativo riguarda l’analisi del calciomercato e delle società calcistiche dei principali campionati europei, basato su dati estratti da Transfermarkt. L’applicazione, realizzata su MongoDB, gestisce l’anagrafica dei calciatori, l’evoluzione storica delle loro quotazioni di mercato, lo storico dei trasferimenti e i profili dettagliati dei club. L'applicazione sarà utile agli analisti e scout per studiare in modo veloce la carriera di un'atleta, monitorare i flussi di mercato e trovare i territori migliori dove trovare nuovi giocatori promettenti in base allo storico dei loro predecessori.
+
+Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali, il sistema adotta un approccio denormalizzato. 
+
+# **1\. Operazioni e workload**
+
+| ID | Operazione | Tipo (R/W) | Frequenza stimata (Alta/Media/Bassa) | Campi di filtro/ordinamento | Motivazione della stima (1-2 righe) |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| OP1 | Cercare i trasferimenti di un giocatore | R | Alta | \_id;  sort transfers\_history.date | Conoscere i trasferimenti di una calciatore può essere molto utile per analizzare il suo stato di forma ed il momento attuale della carriera, quindi una ricerca eseguita più volte in un giorno. |
+| OP2 | Trovare la valutazione massima di un giocatore di una squadra | R | Media | profile.club\_id;  sort profile.peak\_valuation\_eur DESC | Il giocatore più importante della squadra molo spesso coincide con il più prezioso, è utile conoscerlo perchè influenza anche il flusso in entrata ed in uscita dalla rosa, un’operazione eseguita più volta a settimana |
+| OP3 | Confrontare la densità di squadre in territori diversi | R | Bassa | stadium.lat, stadium.lon (+ competition\_id) | Operazione analitica/geografica usata di rado poiché serve per studi territoriali o scouting di area, non per il lavoro quotidiano su singoli giocatori; stimata bassa (poche volte al mese o a stagione). |
+| OP4 | Aggiornamento delle carriere dei calciatori | W | Bassa | \_id; update profile.club\_id / profile.club\_name; \$push market\_valuations, transfers\_history | Ogni sessione di calciomercato, vengono aggiornati i dati dei calciatori, se hanno cambiato squadra o se la loro valutazione è salita/diminuita, eseguita poche volte l’anno. |
+| OP5 | stilare una lista di squadre di un campionato con le loro info | R | Media | competition\_id;  sort name ASC | Conoscere le squadre che giocano in un campionato, sapere la posizione dello stadio e del territorio dove sono situate è utile per capire anche i giocatori delle giovanili che potrebbero acquistare, una ricerca eseguita quasi ogni mese  |
+
+# **2\. Modellazione (max 120 parole per relazione)**
+
+## **Relazione 1**
+
+* **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
+* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**   
+* **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
+* **Operazioni che motivano la scelta:**  
+- scheda completa del calciatore in una sola lettura  
+- OP2, andamento delle quotazioni nel tempo  
+- OP4, storico trasferimenti (club, fee, valuation) senza join  
+* **Rischio al crescere dei dati:** Se lo storico cresce molto, il documento può avvicinarsi al limite MongoDB di 16MB; in quel caso andrebbero archiviati gli eventi più vecchi o separate le collezioni.   
+* **Esempio:** 
+
+| {   "\_id": 315969,   "full\_name": "Scott McTominay",   "bio": { "date\_of\_birth": "1996-12-08", "country\_of\_birth": "England" },   "market\_valuations": \[     { "date": "2025-06-17", "value\_eur": 50000000, "club\_id": 6195 }   \],   "transfers\_history": \[     { "date": "2024-08-30",        "from\_club\_name": "Man Utd",        "to\_club\_name": "Napoli",        "fee\_eur": 30500000 }   \] }  |
+| :---- |
+
+
+## **Relazione 2**
+
+* **Cardinalità:** (1:1) club →  stadio; (1:1)  club → blocco di statistiche di rosa (`squad_stats`).   
+* **Scelta**: **Embedding**: in `clubs` annidiamo `stadium` (nome, capacity, lat, lon) e `squad_stats` (size, età media, stranieri, ecc.). Nessuna collezione `stadiums` separata.   
+* **Alternativa scartata (eventuale)**: Collezione `stadiums` con `stadium_id` referenziato da `clubs`, oppure solo coordinate in campi piatti. Scartata perché la scheda club si legge quasi sempre insieme allo stadio e alle stats di rosa.   
+* **Operazioni che motivano la scelta:**  
+- OP5, scheda club completa in una `find`  
+- OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
+* **Rischio al crescere dei dati:** Basso: stadio e stats sono un sotto-documento fisso (non array che cresce). Unico rischio è duplicazione se più club condividessero lo stesso impianto (es. Olimpico) e i dati stadio andassero aggiornati in più documenti.   
+* **Esempio:**  
+  	
+
+| {   "\_id": 6195,   "name": "SSC Napoli",   "competition\_id": "IT1",   "squad\_stats": {          "squad\_size": 41,          "average\_age": 27.1,          "foreigners\_number": 23   },   "stadium": {     "name": "Diego Armando Maradona",     "capacity": 54726,     "lat": 40.8279652,     "lon": 14.1929693   } }  |
+| :---- |
+
+
+## **Relazione 3**
+
+* **Cardinalità:** (1:1) player →  `club` , il club\_id si collega con l’id della squadra  
+* **Scelta: Ibrido** tra i 2 oggetti Players e Clubs, nell’oggetto player abbiamo l’id della squadra attuale ed il nome del club (accesso più frequente), l’id ci serve come collegamento per ulteriori info sul club corrente.  
+* **Alternativa scartata (eventuale):** Aggiungere altre info del club corrente all’oggetto player, Scartata perché le info ulteriori si sarebbero duplicate per ogni giocatore che gioca nella stessa squadra.  
+* **Operazioni che motivano la scelta:**  
+- il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
+- capire la squadra attuale senza un `$lookup.`  
+* **Rischio al crescere dei dati:** Nullo, perché la squadra attuale di un giocatore è sempre e solo 1  
+* **Esempio:**  
+    
+  	
+
+| Player {   "\_id": 5664,   "full\_name": "Arnaud Le Lan",   "profile": {     "position": "Defender",     "sub\_position": "Left-Back",     "club\_id": 1158,     "club\_name": "FC Lorient",     "contract\_expires": null,     "peak\_valuation\_eur": 1500000   }, … }  | Clubs {   "\_id": 1158,   "name": "FC Lorient",   "competition\_id": "FR1",   "current\_coach": "Olivier Pantaloni",   "market\_value\_eur": 0,   "net\_transfer\_record": "€-1.00m",   "squad\_stats": {     "squad\_size": 23,     "average\_age": 25.6,     "foreigners\_number": 14,     "foreigners\_percentage": 60.9,     "national\_team\_players": 8   } } |
+| :---- | :---- |
+
+
+# **3\. Validazione (max 100 parole)**
+
+*Per ogni collezione, spiegare i vincoli imposti nel validatore e il motivo di ciascuno, ad esempio, quale errore nei dati previene. Indicare anche un vincolo che si è deciso di non imporre, e perché.*
+
+**Collezione Players**
+
+* **Campi obbligatori** (`_id`, `full_name`, `bio`, `profile`) e `additionalProperties: false`: prevengono schede incomplete o errori di battitura nei nomi dei campi.  
+* **Tipi e range** (`height_in_cm` 140–230, coordinate `lat`/`lon`, importi `>= 0`): evitano unità errate (es. metri anziché cm) o valori economici/geografici impossibili.  
+* **Enum e regex** (`foot`, `position`, date `YYYY-MM-DD`, `season` `YY/YY`): garantiscono uniformità nelle aggregazioni.
+
+  **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Players.js) viene rifiutato per i vincoli sull’altezza, sull’enumeratore del piede principale del giocatore e l’ultimo vincolo sul prezzo del trasferimento minore di 0, il messaggio di errore è (Here we Go\\schema\\error\_message\_player\_insert.txt).
+
+  **Vincolo NON imposto e motivo:** Nessun `enum` su `sub_position` e `country_of_birth`, né obbligatorietà su `contract_expires`, per gestire varianti terminologiche dei ruoli, stati storici (es. URSS) e calciatori ritirati o svincolati.
+
+**Collezione Clubs**
+
+* **Campi obbligatori** `(_id, name, competition_id, squad_stats, stadium)` **e** `additionalProperties: false`**:** prevengono club senza identità/campionato o campi inventati.  
+    
+* **Tipi e range (**`market_value_eur` **\>= 0,** `squad_size` **0–80,** `foreigners_percentage` **0–100,** `stadium.capacity` **\>= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.**  
+* **Pattern su competition\_id (es.** `IT1`**, GB1): garantisce codici campionato uniformi nelle query per lega.**
+
+
+**Esempio di inserimento rifiutato: File → stadium.lat \= 999 → Document failed validation**  
+**Vincolo NON imposto e motivo: nessun unique su stadium.name (né obbligatorietà di market\_value\_eur \> 0), perché impianti condivisi (es. Olimpico) e club con valore 0/sconosciuto sono casi reali nel dataset.**
+
+* **Esempio di inserimento rifiutato:** File → \[regola violata\] → \[messaggio d'errore\]  
+* **Vincolo NON imposto e motivo:**
+
+# **4\. CRUD (max 80 parole)**
+
+| Operazione | File | OP di riferimento (sezione 1\) |
+| :---- | :---- | :---- |
+|  |  |  |
+
+* **Coerenza dei dati duplicati:**
+
+# **5\. Indici (max 100 parole per indice)**
+
+| Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+|  |  |  |  |  |  |  |  |
+
+* **Indici composti – ordine dei campi (se ESR):**  
+* **Indice scartato (e perchè):**
+
+# **6\. Query e aggregation**
+
+Per ogni pipeline:
+
+| Stage | Ruolo (1 riga) |
+| :---- | :---- |
+|  |  |
+
+* **L'ordine degli stage influisce sulle prestazioni? (1 riga):**
+
+# **7\. Riflessione critica e uso dell'AI (max 250 parole)**
+
+* **Parti in cui è stata usata l'AI:**  
+* **Un suggerimento rifiutato e perché:**  
+* **La decisione di cui siamo meno convinti:**
+
