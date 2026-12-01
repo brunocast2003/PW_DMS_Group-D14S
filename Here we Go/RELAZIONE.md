@@ -102,12 +102,53 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Rischio al crescere dei dati:** Nullo, perché la squadra attuale di un giocatore è sempre e solo 1  
 * **Esempio:**  
     
-  	
+<table>
+<tr>
+<th>Player</th>
+<th>Clubs</th>
+</tr>
+<tr>
+<td>
 
-| Player | Clubs |
-| :--- | :--- |
-| <pre>{<br>  "_id": 5664,<br>  "full_name": "Arnaud Le Lan",<br>  "profile": {<br>    "position": "Defender",<br>    "sub_position": "Left-Back",<br>    "club_id": 1158,<br>    "club_name": "FC Lorient",<br>    "contract_expires": null,<br>    "peak_valuation_eur": 1500000<br>  },<br>  …<br>}</pre> | <pre>{<br>  "_id": 1158,<br>  "name": "FC Lorient",<br>  "competition_id": "FR1",<br>  "current_coach": "Olivier Pantaloni",<br>  "market_value_eur": 0,<br>  "net_transfer_record": "€-1.00m",<br>  "squad_stats": {<br>    "squad_size": 23,<br>    "average_age": 25.6,<br>    "foreigners_number": 14,<br>    "foreigners_percentage": 60.9,<br>    "national_team_players": 8<br>  }<br>}</pre> |
+```json
+{
+  "_id": 5664,
+  "full_name": "Arnaud Le Lan",
+  "profile": {
+    "position": "Defender",
+    "sub_position": "Left-Back",
+    "club_id": 1158,
+    "club_name": "FC Lorient",
+    "contract_expires": null,
+    "peak_valuation_eur": 1500000
+  }
+}
+```
 
+</td>
+<td>
+
+```json
+{
+  "_id": 1158,
+  "name": "FC Lorient",
+  "competition_id": "FR1",
+  "current_coach": "Olivier Pantaloni",
+  "market_value_eur": 0,
+  "net_transfer_record": "€-1.00m",
+  "squad_stats": {
+    "squad_size": 23,
+    "average_age": 25.6,
+    "foreigners_number": 14,
+    "foreigners_percentage": 60.9,
+    "national_team_players": 8
+  }
+}
+```
+
+</td>
+</tr>
+</table>
 
 # **3\. Validazione (max 100 parole)**
 
