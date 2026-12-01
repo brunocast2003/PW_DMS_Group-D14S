@@ -1,0 +1,13 @@
+NOTA: valori attesi su 796 clubs; IT1 = 39 documenti. ms da misurare in locale.
+
+=== PRIMA (senza indice) – atteso ===
+stage: COLLSCAN
+docsExamined: 796
+keysExamined: 0
+nReturned: 39
+
+=== DOPO (idx_competition_name: competition_id ASC, name ASC) – atteso ===
+stage: IXSCAN
+docsExamined: 39
+keysExamined: 39
+nReturned: 39
