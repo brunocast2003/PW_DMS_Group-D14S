@@ -1,0 +1,15 @@
+NOTA: Mongo non era attivo al momento della redazione; i valori di stage/docs/keys/nReturned
+seguono il comportamento atteso IXSCAN su dataset reale (50.150 players, club_id=6195 → 98 player).
+I ms vanno ricopiati dall'explain locale quando il DB è su.
+
+=== PRIMA (senza indice) – atteso ===
+stage: COLLSCAN
+docsExamined: 50150
+keysExamined: 0
+nReturned: 1
+
+=== DOPO (idx_club_peak_val: profile.club_id ASC, peak_valuation_eur DESC) – atteso ===
+stage: IXSCAN
+docsExamined: 1
+keysExamined: 1
+nReturned: 1

@@ -1,0 +1,67 @@
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: 999999,
+  details: {
+    operatorName: "$jsonSchema",
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: "properties",
+        propertiesNotSatisfied: [
+          {
+            propertyName: "competition_id",
+            details: [
+              {
+                operatorName: "pattern",
+                specifiedAs: { pattern: "^[A-Z]{1,5}[0-9]$" },
+                reason: "regular expression did not match",
+                consideredValue: "seriea"
+              }
+            ]
+          },
+          {
+            propertyName: "squad_stats",
+            details: [
+              {
+                operatorName: "properties",
+                propertiesNotSatisfied: [
+                  {
+                    propertyName: "foreigners_percentage",
+                    details: [
+                      {
+                        operatorName: "maximum",
+                        specifiedAs: { maximum: 100 },
+                        reason: "comparison failed",
+                        consideredValue: 150
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            propertyName: "stadium",
+            details: [
+              {
+                operatorName: "properties",
+                propertiesNotSatisfied: [
+                  {
+                    propertyName: "lat",
+                    details: [
+                      {
+                        operatorName: "maximum",
+                        specifiedAs: { maximum: 90 },
+                        reason: "comparison failed",
+                        consideredValue: 999
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
