@@ -97,6 +97,20 @@ validator: {
             minimum: -180,
             maximum: 180,
             description: "Longitudine WGS84 dello stadio."
+          },
+          location: {
+            bsonType: ["object", "null"],
+            required: ["type", "coordinates"],
+            description: "Punto GeoJSON per indice 2dsphere (coordinates: [lon, lat]).",
+            properties: {
+              type: { bsonType: "string", enum: ["Point"] },
+              coordinates: {
+                bsonType: "array",
+                minItems: 2,
+                maxItems: 2,
+                items: { bsonType: ["double", "int"] }
+              }
+            }
           }
         }
       }

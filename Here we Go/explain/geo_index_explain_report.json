@@ -1,0 +1,93 @@
+{
+  "index": "idx_stadium_2dsphere",
+  "field": "stadium.location (GeoJSON Point [lon,lat])",
+  "query": "OP3 $near around Napoli maxDistance=300km",
+  "before_near_error": "error processing query: ns=herewego.clubsTree: GEONEAR  field=stadium.location maxdist=300000 isNearSphere=0\nSort: {}\nProj: { name: 1, competition_id: 1, stadium.name: 1, stadium.location: 1 }\n planner returned error :: caused by :: unable to find index for $geoNear query, full error: {'ok': 0.0, 'errmsg': 'error processing query: ns=herewego.clubsTree: GEONEAR  field=stadium.location maxdist=300000 isNearSphere=0\\nSort: {}\\nProj: { name: 1, competition_id: 1, stadium.name: 1, stadium.location: 1 }\\n planner returned error :: caused by :: unable to find index for $geoNear query', 'code': 291, 'codeName': 'NoQueryExecutionPlans'}",
+  "before_bbox": {
+    "stage": "COLLSCAN",
+    "docsExamined": 796,
+    "keysExamined": 0,
+    "nReturned": 10,
+    "ms": 1
+  },
+  "before_near": null,
+  "after_near": {
+    "stage": "GEO_NEAR_2DSPHERE",
+    "docsExamined": 10,
+    "keysExamined": 105,
+    "nReturned": 7,
+    "ms": 4
+  },
+  "samples": [
+    {
+      "_id": 6195,
+      "name": "SSC Napoli",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Diego Armando Maradona",
+        "lat": 40.8279652,
+        "lon": 14.1929693
+      }
+    },
+    {
+      "_id": 380,
+      "name": "US Salernitana 1919",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Arechi",
+        "lat": 40.645,
+        "lon": 14.823889
+      }
+    },
+    {
+      "_id": 4171,
+      "name": "Benevento Calcio",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Ciro Vigorito",
+        "lat": 41.1166,
+        "lon": 14.7811
+      }
+    },
+    {
+      "_id": 8970,
+      "name": "Frosinone Calcio",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Benito Stirpe",
+        "lat": 41.6341,
+        "lon": 13.3219
+      }
+    },
+    {
+      "_id": 2921,
+      "name": "Delfino Pescara 1936",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Adriatico",
+        "lat": 42.455278,
+        "lon": 14.229444
+      }
+    },
+    {
+      "_id": 12,
+      "name": "Associazione Sportiva Roma",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Olimpico di Roma",
+        "lat": 41.93388889,
+        "lon": 12.45472222
+      }
+    },
+    {
+      "_id": 398,
+      "name": "Societ\u00e0 Sportiva Lazio S.p.A.",
+      "competition_id": "IT1",
+      "stadium": {
+        "name": "Olimpico di Roma",
+        "lat": 41.93388889,
+        "lon": 12.45472222
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+=== GEO INDEX 2dsphere ===
+Campo: stadium.location = { type: 'Point', coordinates: [lon, lat] }
+Indice: idx_stadium_2dsphere
+Query OP3: $near centro Napoli, maxDistance 300000m
+
+PRIMA ($near senza indice): errore atteso — richiede 2dsphere
+  error processing query: ns=herewego.clubsTree: GEONEAR  field=stadium.location maxdist=300000 isNearSphere=0
+
+PRIMA (bbox lat/lon senza geo-index, baseline scan):
+  stage=COLLSCAN docsExamined=796 keysExamined=0 nReturned=10 ms=1
+
+DOPO ($near con 2dsphere):
+  stage=GEO_NEAR_2DSPHERE docsExamined=10 keysExamined=105 nReturned=7 ms=4
+
+Esempi risultati:
+  - SSC Napoli (IT1) Diego Armando Maradona
+  - US Salernitana 1919 (IT1) Arechi
+  - Benevento Calcio (IT1) Ciro Vigorito
+  - Frosinone Calcio (IT1) Benito Stirpe
+  - Delfino Pescara 1936 (IT1) Adriatico
+  - Associazione Sportiva Roma (IT1) Olimpico di Roma
+  - Società Sportiva Lazio S.p.A. (IT1) Olimpico di Roma

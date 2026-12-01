@@ -1,0 +1,138 @@
+[
+  {
+    "index": "idx_position_peak",
+    "keys": [
+      [
+        "profile.position",
+        1
+      ],
+      [
+        "profile.peak_valuation_eur",
+        -1
+      ]
+    ],
+    "collection": "players",
+    "before": {
+      "stage": "COLLSCAN",
+      "docsExamined": 50150,
+      "keysExamined": 0,
+      "nReturned": 10,
+      "ms": 100
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docsExamined": 10,
+      "keysExamined": 10,
+      "nReturned": 10,
+      "ms": 1
+    }
+  },
+  {
+    "index": "idx_birth_country_peak",
+    "keys": [
+      [
+        "bio.country_of_birth",
+        1
+      ],
+      [
+        "profile.peak_valuation_eur",
+        -1
+      ]
+    ],
+    "collection": "players",
+    "before": {
+      "stage": "COLLSCAN",
+      "docsExamined": 50150,
+      "keysExamined": 0,
+      "nReturned": 10,
+      "ms": 31
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docsExamined": 10,
+      "keysExamined": 10,
+      "nReturned": 10,
+      "ms": 1
+    }
+  },
+  {
+    "index": "idx_transfers_to_club_date",
+    "keys": [
+      [
+        "transfers_history.to_club_id",
+        1
+      ],
+      [
+        "transfers_history.date",
+        -1
+      ]
+    ],
+    "collection": "players",
+    "before": {
+      "stage": "COLLSCAN",
+      "docsExamined": 4864,
+      "keysExamined": 0,
+      "nReturned": 20,
+      "ms": 7
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docsExamined": 20,
+      "keysExamined": 22,
+      "nReturned": 20,
+      "ms": 3
+    }
+  },
+  {
+    "index": "idx_competition_capacity",
+    "keys": [
+      [
+        "competition_id",
+        1
+      ],
+      [
+        "stadium.capacity",
+        -1
+      ]
+    ],
+    "collection": "clubs",
+    "before": {
+      "stage": "IXSCAN",
+      "docsExamined": 39,
+      "keysExamined": 39,
+      "nReturned": 39,
+      "ms": 0
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docsExamined": 39,
+      "keysExamined": 39,
+      "nReturned": 39,
+      "ms": 1
+    }
+  },
+  {
+    "index": "idx_date_of_birth",
+    "keys": [
+      [
+        "bio.date_of_birth",
+        1
+      ]
+    ],
+    "collection": "players",
+    "before": {
+      "stage": "COLLSCAN",
+      "docsExamined": 50150,
+      "keysExamined": 0,
+      "nReturned": 50,
+      "ms": 34
+    },
+    "after": {
+      "stage": "IXSCAN",
+      "docsExamined": 50,
+      "keysExamined": 50,
+      "nReturned": 50,
+      "ms": 1
+    }
+  }
+]
