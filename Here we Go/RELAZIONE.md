@@ -43,9 +43,22 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Rischio al crescere dei dati:** Se lo storico cresce molto, il documento può avvicinarsi al limite MongoDB di 16MB; in quel caso andrebbero archiviati gli eventi più vecchi o separate le collezioni.   
 * **Esempio:** 
 
-| {   "\_id": 315969,   "full\_name": "Scott McTominay",   "bio": { "date\_of\_birth": "1996-12-08", "country\_of\_birth": "England" },   "market\_valuations": \[     { "date": "2025-06-17", "value\_eur": 50000000, "club\_id": 6195 }   \],   "transfers\_history": \[     { "date": "2024-08-30",        "from\_club\_name": "Man Utd",        "to\_club\_name": "Napoli",        "fee\_eur": 30500000 }   \] }  |
-| :---- |
-
+```json
+{
+  "_id": 315969,
+  "full_name": "Scott McTominay",
+  "bio": { "date_of_birth": "1996-12-08", "country_of_birth": "England" },
+  "market_valuations": [
+    { "date": "2025-06-17", "value_eur": 50000000, "club_id": 6195 }
+  ],
+  "transfers_history": [
+    { "date": "2024-08-30", 
+      "from_club_name": "Man Utd", 
+      "to_club_name": "Napoli", 
+      "fee_eur": 30500000 }
+  ]
+}
+```
 
 ## **Relazione 2**
 
@@ -58,9 +71,24 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Rischio al crescere dei dati:** Basso: stadio e stats sono un sotto-documento fisso (non array che cresce). Unico rischio è duplicazione se più club condividessero lo stesso impianto (es. Olimpico) e i dati stadio andassero aggiornati in più documenti.   
 * **Esempio:**  
   	
-
-| {   "\_id": 6195,   "name": "SSC Napoli",   "competition\_id": "IT1",   "squad\_stats": {          "squad\_size": 41,          "average\_age": 27.1,          "foreigners\_number": 23   },   "stadium": {     "name": "Diego Armando Maradona",     "capacity": 54726,     "lat": 40.8279652,     "lon": 14.1929693   } }  |
-| :---- |
+```json
+{
+  "_id": 6195,
+  "name": "SSC Napoli",
+  "competition_id": "IT1",
+  "squad_stats": {
+         "squad_size": 41,
+         "average_age": 27.1,
+         "foreigners_number": 23
+  },
+  "stadium": {
+    "name": "Diego Armando Maradona",
+    "capacity": 54726,
+    "lat": 40.8279652,
+    "lon": 14.1929693
+  }
+}
+```
 
 
 ## **Relazione 3**
@@ -76,8 +104,9 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
     
   	
 
-| Player {   "\_id": 5664,   "full\_name": "Arnaud Le Lan",   "profile": {     "position": "Defender",     "sub\_position": "Left-Back",     "club\_id": 1158,     "club\_name": "FC Lorient",     "contract\_expires": null,     "peak\_valuation\_eur": 1500000   }, … }  | Clubs {   "\_id": 1158,   "name": "FC Lorient",   "competition\_id": "FR1",   "current\_coach": "Olivier Pantaloni",   "market\_value\_eur": 0,   "net\_transfer\_record": "€-1.00m",   "squad\_stats": {     "squad\_size": 23,     "average\_age": 25.6,     "foreigners\_number": 14,     "foreigners\_percentage": 60.9,     "national\_team\_players": 8   } } |
-| :---- | :---- |
+| Player | Clubs |
+| :--- | :--- |
+| <pre>{<br>  "_id": 5664,<br>  "full_name": "Arnaud Le Lan",<br>  "profile": {<br>    "position": "Defender",<br>    "sub_position": "Left-Back",<br>    "club_id": 1158,<br>    "club_name": "FC Lorient",<br>    "contract_expires": null,<br>    "peak_valuation_eur": 1500000<br>  },<br>  …<br>}</pre> | <pre>{<br>  "_id": 1158,<br>  "name": "FC Lorient",<br>  "competition_id": "FR1",<br>  "current_coach": "Olivier Pantaloni",<br>  "market_value_eur": 0,<br>  "net_transfer_record": "€-1.00m",<br>  "squad_stats": {<br>    "squad_size": 23,<br>    "average_age": 25.6,<br>    "foreigners_number": 14,<br>    "foreigners_percentage": 60.9,<br>    "national_team_players": 8<br>  }<br>}</pre> |
 
 
 # **3\. Validazione (max 100 parole)**
