@@ -3,14 +3,17 @@
   "queryPlanner": {
     "namespace": "McTominay.Matches",
     "parsedQuery": {
-      "game_id": { "$eq": 2478605 }
+      "$and": [
+        { "competition_id": { "$eq": "IT1" } },
+        { "season": { "$gte": 2020 } }
+      ]
     },
     "indexFilterSet": false,
-    "queryHash": "DAAA555B",
-    "planCacheShapeHash": "DAAA555B",
-    "planCacheKey": "4DC31CE1",
+    "queryHash": "72850EAA",
+    "planCacheShapeHash": "72850EAA",
+    "planCacheKey": "FA4163C0",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 200,
+    "optimizationTimeMicros": 247,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -22,17 +25,29 @@
       "inputStage": {
         "stage": "IXSCAN",
         "nss": "McTominay.Matches",
-        "keyPattern": { "game_id": 1 },
-        "indexName": "game_id_1",
+        "keyPattern": {
+          "competition_id": 1,
+          "date": -1,
+          "season": 1
+        },
+        "indexName": "competition_id_1_date_-1_season_1",
         "isMultiKey": false,
-        "multiKeyPaths": { "game_id": [] },
+        "multiKeyPaths": {
+          "competition_id": [],
+          "date": [],
+          "season": []
+        },
         "isUnique": false,
         "isSparse": false,
         "isPartial": false,
         "indexVersion": 2,
         "direction": "forward",
         "indexBounds": {
-          "game_id": ["[2478605, 2478605]"]
+          "competition_id": [
+            "[\"IT1\", \"IT1\"]"
+          ],
+          "date": ["[MaxKey, MinKey]"],
+          "season": ["[2020, inf]"]
         }
       }
     },
@@ -40,62 +55,77 @@
   },
   "executionStats": {
     "executionSuccess": true,
-    "nReturned": 1,
-    "executionTimeMillis": 0,
-    "executionTimeMicros": 335,
-    "totalKeysExamined": 1,
-    "totalDocsExamined": 1,
+    "nReturned": 2281,
+    "executionTimeMillis": 4,
+    "executionTimeMicros": 4312,
+    "totalKeysExamined": 3096,
+    "totalDocsExamined": 2281,
     "executionStages": {
       "isCached": false,
       "stage": "FETCH",
-      "nReturned": 1,
+      "nReturned": 2281,
       "executionTimeMillisEstimate": 0,
-      "works": 2,
-      "advanced": 1,
-      "needTime": 0,
+      "works": 3096,
+      "advanced": 2281,
+      "needTime": 814,
       "needYield": 0,
       "saveState": 0,
       "restoreState": 0,
       "isEOF": 1,
       "nss": "McTominay.Matches",
-      "docsExamined": 1,
+      "docsExamined": 2281,
       "alreadyHasObj": 0,
       "inputStage": {
         "stage": "IXSCAN",
-        "nReturned": 1,
+        "nReturned": 2281,
         "executionTimeMillisEstimate": 0,
-        "works": 2,
-        "advanced": 1,
-        "needTime": 0,
+        "works": 3096,
+        "advanced": 2281,
+        "needTime": 814,
         "needYield": 0,
         "saveState": 0,
         "restoreState": 0,
         "isEOF": 1,
         "nss": "McTominay.Matches",
-        "keyPattern": { "game_id": 1 },
-        "indexName": "game_id_1",
+        "keyPattern": {
+          "competition_id": 1,
+          "date": -1,
+          "season": 1
+        },
+        "indexName": "competition_id_1_date_-1_season_1",
         "isMultiKey": false,
-        "multiKeyPaths": { "game_id": [] },
+        "multiKeyPaths": {
+          "competition_id": [],
+          "date": [],
+          "season": []
+        },
         "isUnique": false,
         "isSparse": false,
         "isPartial": false,
         "indexVersion": 2,
         "direction": "forward",
         "indexBounds": {
-          "game_id": ["[2478605, 2478605]"]
+          "competition_id": [
+            "[\"IT1\", \"IT1\"]"
+          ],
+          "date": ["[MaxKey, MinKey]"],
+          "season": ["[2020, inf]"]
         },
-        "keysExamined": 1,
-        "seeks": 1,
+        "keysExamined": 3096,
+        "seeks": 815,
         "dupsTested": 0,
         "dupsDropped": 0,
         "peakTrackedMemBytes": 0
       }
     }
   },
-  "queryShapeHash": "199F7ACC965022891708D6B29643852189CA259CEE85E397368B224C6F598B94",
+  "queryShapeHash": "A9CCEE4EE2D39DA769BD9EBD2C7D1074563D42EF6D5FD19D5F0E4A6526E23675",
   "command": {
     "find": "Matches",
-    "filter": { "game_id": 2478605 },
+    "filter": {
+      "competition_id": "IT1",
+      "season": { "$gte": 2020 }
+    },
     "skip": 0,
     "limit": 0,
     "maxTimeMS": 60000,
