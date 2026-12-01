@@ -37,9 +37,9 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**   
 * **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
-- scheda completa del calciatore in una sola lettura  
-- OP2, andamento delle quotazioni nel tempo  
-- OP4, storico trasferimenti (club, fee, valuation) senza join  
+* - scheda completa del calciatore in una sola lettura  
+* - OP2, andamento delle quotazioni nel tempo  
+* - OP4, storico trasferimenti (club, fee, valuation) senza join  
 * **Rischio al crescere dei dati:** Se lo storico cresce molto, il documento può avvicinarsi al limite MongoDB di 16MB; in quel caso andrebbero archiviati gli eventi più vecchi o separate le collezioni.   
 * **Esempio:** 
 
@@ -66,8 +66,8 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Scelta**: **Embedding**: in `clubs` annidiamo `stadium` (nome, capacity, lat, lon) e `squad_stats` (size, età media, stranieri, ecc.). Nessuna collezione `stadiums` separata.   
 * **Alternativa scartata (eventuale)**: Collezione `stadiums` con `stadium_id` referenziato da `clubs`, oppure solo coordinate in campi piatti. Scartata perché la scheda club si legge quasi sempre insieme allo stadio e alle stats di rosa.   
 * **Operazioni che motivano la scelta:**  
-- OP5, scheda club completa in una `find`  
-- OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
+* - OP5, scheda club completa in una `find`  
+* - OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
 * **Rischio al crescere dei dati:** Basso: stadio e stats sono un sotto-documento fisso (non array che cresce). Unico rischio è duplicazione se più club condividessero lo stesso impianto (es. Olimpico) e i dati stadio andassero aggiornati in più documenti.   
 * **Esempio:**  
   	
@@ -97,8 +97,8 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Scelta: Ibrido** tra i 2 oggetti Players e Clubs, nell’oggetto player abbiamo l’id della squadra attuale ed il nome del club (accesso più frequente), l’id ci serve come collegamento per ulteriori info sul club corrente.  
 * **Alternativa scartata (eventuale):** Aggiungere altre info del club corrente all’oggetto player, Scartata perché le info ulteriori si sarebbero duplicate per ogni giocatore che gioca nella stessa squadra.  
 * **Operazioni che motivano la scelta:**  
-- il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
-- capire la squadra attuale senza un `$lookup.`  
+* - il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
+* - capire la squadra attuale senza un `$lookup.`  
 * **Rischio al crescere dei dati:** Nullo, perché la squadra attuale di un giocatore è sempre e solo 1  
 * **Esempio:**  
     
