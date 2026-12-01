@@ -166,17 +166,14 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 
 **Collezione Clubs**
 
-* **Campi obbligatori** `(_id, name, competition_id, squad_stats, stadium)` **e** `additionalProperties: false`**:** prevengono club senza identità/campionato o campi inventati.  
-    
-* **Tipi e range (**`market_value_eur` **\>= 0,** `squad_size` **0–80,** `foreigners_percentage` **0–100,** `stadium.capacity` **\>= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.**  
-* **Pattern su competition\_id (es.** `IT1`**, GB1): garantisce codici campionato uniformi nelle query per lega.**
+* Campi obbligatori (\_id, name, competition\_id, squad\_stats, stadium) e additionalProperties: false: prevengono club senza identità/campionato o campi inventati.  
+* Tipi e range (market\_value\_eur \>= 0, squad\_size 0–80, foreigners\_percentage 0–100, stadium.capacity \>= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.  
+* Pattern su competition\_id (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
 
 
-**Esempio di inserimento rifiutato: File → stadium.lat \= 999 → Document failed validation**  
-**Vincolo NON imposto e motivo: nessun unique su stadium.name (né obbligatorietà di market\_value\_eur \> 0), perché impianti condivisi (es. Olimpico) e club con valore 0/sconosciuto sono casi reali nel dataset.**
+**Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è (Here we Go\\schema\\error\_message\_club\_insert.txt).
 
-* **Esempio di inserimento rifiutato:** File → \[regola violata\] → \[messaggio d'errore\]  
-* **Vincolo NON imposto e motivo:**
+**Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
 
 # **4\. CRUD (max 80 parole)**
 
