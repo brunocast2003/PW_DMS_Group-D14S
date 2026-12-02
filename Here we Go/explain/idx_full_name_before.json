@@ -1,0 +1,95 @@
+{ 
+  "explainVersion": "1",
+  "$comment":"Explain dell'op1 prima dell'indice",
+  "queryPlanner": {
+    "namespace": "PW_DMS.players",
+    "parsedQuery": {
+      "full_name": {
+        "$regex": "^scott mctominay$",
+        "$options": "i"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "86812EE9",
+    "planCacheShapeHash": "86812EE9",
+    "planCacheKey": "13A79A72",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 584,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "full_name": {
+          "$regex": "^scott mctominay$",
+          "$options": "i"
+        }
+      },
+      "nss": "PW_DMS.players",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 92,
+    "executionTimeMicros": 92898,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 50150,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "full_name": {
+          "$regex": "^scott mctominay$",
+          "$options": "i"
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 80,
+      "works": 50151,
+      "advanced": 1,
+      "needTime": 50149,
+      "needYield": 0,
+      "saveState": 4,
+      "restoreState": 4,
+      "isEOF": 1,
+      "nss": "PW_DMS.players",
+      "direction": "forward",
+      "docsExamined": 50150,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "705CCEA62454EFAA01D9035F379C71B0782E6D1578441B5577661DD566990EDF",
+  "command": {
+    "find": "players",
+    "filter": {
+      "full_name": {
+        "$regex": "^scott mctominay$",
+        "$options": "i"
+      }
+    },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "PW_DMS"
+  },
+  "serverInfo": {
+    "host": "f1b174632ab4",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
