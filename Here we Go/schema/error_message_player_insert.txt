@@ -1,8 +1,10 @@
 MongoServerError: Document failed validation
-Additional information: {
+Additional information
+{
   failingDocumentId: 9999,
   details: {
     operatorName: '$jsonSchema',
+    title: 'Validazione Documento Calciatore',
     schemaRulesNotSatisfied: [
       {
         operatorName: 'properties',
@@ -15,10 +17,13 @@ Additional information: {
                 propertiesNotSatisfied: [
                   {
                     propertyName: 'height_in_cm',
+                    description: 'Altezza in centimetri compresa tra 140 e 230.',
                     details: [
                       {
                         operatorName: 'minimum',
-                        specifiedAs: { minimum: 140 },
+                        specifiedAs: {
+                          minimum: 140
+                        },
                         reason: 'comparison failed',
                         consideredValue: 1
                       }
@@ -26,10 +31,18 @@ Additional information: {
                   },
                   {
                     propertyName: 'foot',
+                    description: 'Piede preferito: left, right, both oppure null.',
                     details: [
                       {
                         operatorName: 'enum',
-                        specifiedAs: { enum: [ 'left', 'right', 'both', null ] },
+                        specifiedAs: {
+                          enum: [
+                            'left',
+                            'right',
+                            'both',
+                            null
+                          ]
+                        },
                         reason: 'value was not found in enum',
                         consideredValue: 'ambidestro'
                       }
@@ -55,7 +68,9 @@ Additional information: {
                         details: [
                           {
                             operatorName: 'minimum',
-                            specifiedAs: { minimum: 0 },
+                            specifiedAs: {
+                              minimum: 0
+                            },
                             reason: 'comparison failed',
                             consideredValue: -50000
                           }
