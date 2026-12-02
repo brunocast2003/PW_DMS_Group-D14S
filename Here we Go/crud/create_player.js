@@ -24,3 +24,12 @@ db.players.insertOne({
   market_valuations: [],
   transfers_history: []
 });
+
+/* Risultato del comando
+
+  {
+    acknowledged: true,
+    insertedId: 900001
+  }
+
+*/

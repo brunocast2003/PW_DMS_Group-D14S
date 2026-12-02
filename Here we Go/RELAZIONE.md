@@ -15,15 +15,13 @@ Componenti: \[Carlo Longobardo, IE22700270\], \[Alessandro Tedesco, IE22700147\]
 
 # **Dominio e applicazione (max 150 parole)**
 
-Il dominio applicativo riguarda l’analisi del calciomercato e delle società calcistiche dei principali campionati europei, basato su dati estratti da Transfermarkt. L’applicazione, realizzata su MongoDB, gestisce l’anagrafica dei calciatori, l’evoluzione storica delle loro quotazioni di mercato, lo storico dei trasferimenti e i profili dettagliati dei club. L'applicazione sarà utile agli analisti e scout per studiare in modo veloce la carriera di un'atleta, monitorare i flussi di mercato e trovare i territori migliori dove trovare nuovi giocatori promettenti in base allo storico dei loro predecessori.
-
-Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali, il sistema adotta un approccio denormalizzato. 
+Il dominio applicativo riguarda l’analisi del calciomercato e delle società calcistiche dei principali campionati europei, basato su dati estratti da Transfermarkt. L’applicazione, realizzata su MongoDB, gestisce l’anagrafica dei calciatori (ruolo, nascita, cittadinanza), l’evoluzione storica delle quotazioni di mercato, lo storico dei trasferimenti e i profili dei club, inclusi stadi e composizione delle rose. L’obiettivo è supportare analisti e scout nel consultare rapidamente la carriera di un'atleta, valutarne il percorso economico, confrontare i flussi di mercato tra club e campionati e individuare territori più promettenti in base allo storico di giocatori simili. Casi d’uso tipici sono il confronto delle peak valuation in una rosa, la lettura dei passaggi di proprietà di un calciatore e lo studio della densità geografica dei club in un’area. Il dataset include le principali leghe europee; i codici campionato (es. IT1) riflettono l’etichettatura Transfermarkt, non necessariamente l’attuale stagione in corso. 
 
 # **1\. Operazioni e workload**
 
 | ID | Operazione | Tipo (R/W) | Frequenza stimata (Alta/Media/Bassa) | Campi di filtro/ordinamento | Motivazione della stima (1-2 righe) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| OP1 | Cercare i trasferimenti di un giocatore | R | Alta | \_id;  sort transfers\_history.date | Conoscere i trasferimenti di una calciatore può essere molto utile per analizzare il suo stato di forma ed il momento attuale della carriera, quindi una ricerca eseguita più volte in un giorno. |
+| OP1 |  Cercare i trasferimenti di un giocatore | R | Alta | full\_name; sort transfers\_history.date | Conoscere i trasferimenti di un calciatore può essere molto utile per analizzare il suo stato di forma ed il momento attuale della carriera, quindi una ricerca eseguita più volte in un giorno. |
 | OP2 | Trovare la valutazione massima di un giocatore di una squadra | R | Media | profile.club\_id;  sort profile.peak\_valuation\_eur DESC | Il giocatore più importante della squadra molo spesso coincide con il più prezioso, è utile conoscerlo perchè influenza anche il flusso in entrata ed in uscita dalla rosa, un’operazione eseguita più volta a settimana |
 | OP3 | Confrontare la densità di squadre in territori diversi | R | Bassa | stadium.lat, stadium.lon (+ competition\_id) | Operazione analitica/geografica usata di rado poiché serve per studi territoriali o scouting di area, non per il lavoro quotidiano su singoli giocatori; stimata bassa (poche volte al mese o a stagione). |
 | OP4 | Aggiornamento delle carriere dei calciatori | W | Bassa | \_id; update profile.club\_id / profile.club\_name; \$push market\_valuations, transfers\_history | Ogni sessione di calciomercato, vengono aggiornati i dati dei calciatori, se hanno cambiato squadra o se la loro valutazione è salita/diminuita, eseguita poche volte l’anno. |
@@ -36,7 +34,7 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
 * **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
-* - scheda completa del calciatore in una sola lettura  
+* - OP1, scheda completa del calciatore in una sola lettura  
 * - OP2, andamento delle quotazioni nel tempo  
 * - OP4, storico trasferimenti (club, fee, valuation) senza join  
 * **Rischio al crescere dei dati:** Se lo storico cresce molto, il documento può avvicinarsi al limite MongoDB di 16MB; in quel caso andrebbero archiviati gli eventi più vecchi o separate le collezioni.   
@@ -157,7 +155,7 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * **Tipi e range** (`height_in_cm` 140–230, coordinate `lat`/`lon`, importi `>= 0`): evitano unità errate (es. metri anziché cm) o valori economici/geografici impossibili.  
 * **Enum e regex** (`foot`, `position`, date `YYYY-MM-DD`, `season` `YY/YY`): garantiscono uniformità nelle aggregazioni.
 
-  **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Players.js) viene rifiutato per i vincoli sull’altezza, sull’enumeratore del piede principale del giocatore e l’ultimo vincolo sul prezzo del trasferimento minore di 0, il messaggio di errore è (Here we Go\\schema\\error\_message\_player\_insert.txt).
+  **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Players.js) viene rifiutato per i vincoli sull’altezza, sull’enumeratore del piede principale del giocatore e l’ultimo vincolo sul prezzo del trasferimento minore di 0, il messaggio di errore è “**MongoServerError:** Document failed validation” (messaggio completo in “Here we Go\\schema\\error\_message\_player\_insert.txt”)
 
   **Vincolo NON imposto e motivo:** Nessun `enum` su `sub_position` e `country_of_birth`, né obbligatorietà su `contract_expires`, per gestire varianti terminologiche dei ruoli, stati storici (es. URSS) e calciatori ritirati o svincolati.
 
@@ -168,15 +166,20 @@ Per evitare costose operazioni di join a runtime tipiche dei modelli relazionali
 * Pattern su competition\_id (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
 
 
-* **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è (Here we Go\\schema\\error\_message\_club\_insert.txt).
+  **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è “**MongoServerError:** Document failed validation” (messaggio completo in “Here we Go\\schema\\error\_message\_club\_insert.txt”)
 
-* **Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
+  **Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
 
 # **4\. CRUD (max 80 parole)**
 
 | Operazione | File | OP di riferimento (sezione 1\) |
 | :---- | :---- | :---- |
-|  |  |  |
+| Create giocatore | Here we Go\\crud\\create\_player.js | — |
+| Read trasferimenti giocatore | Here we Go\\crud\\op1\_read\_transfers.js | OP1 |
+| Read peak valuation per club | Here we Go\\crud\\op2\_read\_peak\_by\_club.js | OP2 |
+| Update carriera (club \+ transfer \+ valuation) | Here we Go\\crud\\op4\_update\_career.js | OP4 |
+| Read club per campionato | Here we Go\\crud\\op5\_read\_clubs\_by\_competition.js | OP5 |
+| Delete giocatore di test | Here we Go\\crud\\delete\_player.js | — |
 
 * **Coerenza dei dati duplicati:**
 
