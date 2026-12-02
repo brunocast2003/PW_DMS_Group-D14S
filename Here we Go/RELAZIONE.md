@@ -22,7 +22,7 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 | ID | Operazione | Tipo (R/W) | Frequenza stimata (Alta/Media/Bassa) | Campi di filtro/ordinamento | Motivazione della stima (1-2 righe) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | OP1 |  Cercare i trasferimenti di un giocatore | R | Alta | full\_name; sort transfers\_history.date | Conoscere i trasferimenti di un calciatore può essere molto utile per analizzare il suo stato di forma ed il momento attuale della carriera, quindi una ricerca eseguita più volte in un giorno. |
-| OP2 | Trovare la valutazione massima di un giocatore di una squadra | R | Media | profile.club\_id;  sort profile.peak\_valuation\_eur DESC | Il giocatore più importante della squadra molo spesso coincide con il più prezioso, è utile conoscerlo perchè influenza anche il flusso in entrata ed in uscita dalla rosa, un’operazione eseguita più volta a settimana |
+| OP2 | Trovare il giocatore con la valutazione attuale più alta di una squadra | R | Media | Filtro: profile.club_id Sort: ultimo valore di market_valuations.market_value_eur DESC | Il giocatore più importante della squadra coincide spesso con quello dal valore di mercato attuale più alto, è utile conoscerlo perchè influenza anche il flusso in entrata ed in uscita dalla rosa, un’operazione eseguita più volta a settimana |
 | OP3 | Confrontare la densità di squadre in territori diversi | R | Bassa | stadium.lat, stadium.lon (+ competition\_id) | Operazione analitica/geografica usata di rado poiché serve per studi territoriali o scouting di area, non per il lavoro quotidiano su singoli giocatori; stimata bassa (poche volte al mese o a stagione). |
 | OP4 | Aggiornamento delle carriere dei calciatori | W | Bassa | \_id; update profile.club\_id / profile.club\_name; \$push market\_valuations, transfers\_history | Ogni sessione di calciomercato, vengono aggiornati i dati dei calciatori, se hanno cambiato squadra o se la loro valutazione è salita/diminuita, eseguita poche volte l’anno. |
 | OP5 | stilare una lista di squadre di un campionato con le loro info | R | Media | competition\_id;  sort name ASC | Conoscere le squadre che giocano in un campionato, sapere la posizione dello stadio e del territorio dove sono situate è utile per capire anche i giocatori delle giovanili che potrebbero acquistare, una ricerca eseguita quasi ogni mese  |
@@ -181,7 +181,8 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 | Read club per campionato | Here we Go\\crud\\op5\_read\_clubs\_by\_competition.js | OP5 |
 | Delete giocatore di test | Here we Go\\crud\\delete\_player.js | — |
 
-* **Coerenza dei dati duplicati:**
+* **Coerenza dei dati duplicati:**  
+  Il campo `profile.club_name` duplica `clubs.name` per evitare lookup in lettura. In scrittura (OP4) aggiorniamo insieme `profile.club_id` e `profile.club_name`, ricavando il nome da `clubs`; i nomi nei `transfers_history` restano storici e non si riallineano retroattivamente. 
 
 # **5\. Indici (max 100 parole per indice)**
 
