@@ -176,13 +176,13 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 | :---- | :---- | :---- |
 | Create giocatore | Here we Go\\crud\\create\_player.js | — |
 | Read trasferimenti giocatore | Here we Go\\crud\\op1\_read\_transfers.js | OP1 |
-| Read peak valuation per club | Here we Go\\crud\\op2\_read\_peak\_by\_club.js | OP2 |
+| Read valutazione massima di un giocatore per club | Here we Go\\crud\\op2\_read\_peak\_by\_club.js | OP2 |
 | Update carriera (club \+ transfer \+ valuation) | Here we Go\\crud\\op4\_update\_career.js | OP4 |
 | Read club per campionato | Here we Go\\crud\\op5\_read\_clubs\_by\_competition.js | OP5 |
 | Delete giocatore di test | Here we Go\\crud\\delete\_player.js | — |
 
 * **Coerenza dei dati duplicati:**  
-  Il campo `profile.club_name` duplica `clubs.name` per evitare lookup in lettura. In scrittura (OP4) aggiorniamo insieme `profile.club_id` e `profile.club_name`, ricavando il nome da `clubs`; i nomi nei `transfers_history` restano storici e non si riallineano retroattivamente. 
+  Il campo `profile.club_name` duplica `clubs.name` per evitare lookup nelle operazioni di lettura più frequenti. In scrittura (OP4) aggiorniamo insieme `profile.club_id` e `profile.club_name`, ricaviamo prima `club.name` dalla collezione `clubs` usando il `club_id`; i nomi nei `transfers_history` restano storici e non si riallineano retroattivamente. 
 
 # **5\. Indici (max 100 parole per indice)**
 
