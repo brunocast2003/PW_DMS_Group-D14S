@@ -41,6 +41,7 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 * **Esempio:** 
 
 ```json
+player - anteprima
 {
   "_id": 315969,
   "full_name": "Scott McTominay",
@@ -68,6 +69,7 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 * **Esempio:**  
   	
 ```json
+club - anteprima
 {
   "_id": 6195,
   "name": "SSC Napoli",
