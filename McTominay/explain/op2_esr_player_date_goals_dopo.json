@@ -1,55 +1,51 @@
 {
   "explainVersion": "1",
   "queryPlanner": {
-    "namespace": "McTominay.Player_Stats",
+    "namespace": "McTomminay.Player_Stats",
     "parsedQuery": {
       "$and": [
-        { "player_id": { "$eq": 502670 } },
+        { "player_id": { "$eq": 56416 } },
         { "goals": { "$gte": 1 } }
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "1BC66111",
-    "planCacheShapeHash": "1BC66111",
-    "planCacheKey": "69FFFF6F",
-    "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 228,
+    "queryHash": "C9D7A695",
+    "planCacheShapeHash": "C9D7A695",
+    "planCacheKey": "CF843B4D",
+    "optimizationTimeMillis": 8,
+    "optimizationTimeMicros": 8153,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
     "prunedSimilarIndexes": false,
     "winningPlan": {
       "isCached": false,
-      "stage": "LIMIT",
-      "limitAmount": 10,
+      "stage": "FETCH",
+      "nss": "McTomminay.Player_Stats",
       "inputStage": {
-        "stage": "FETCH",
-        "nss": "McTominay.Player_Stats",
-        "inputStage": {
-          "stage": "IXSCAN",
-          "nss": "McTominay.Player_Stats",
-          "keyPattern": {
-            "player_id": 1,
-            "date": -1,
-            "goals": -1
-          },
-          "indexName": "player_id_1_date_-1_goals_-1",
-          "isMultiKey": false,
-          "multiKeyPaths": {
-            "player_id": [],
-            "date": [],
-            "goals": []
-          },
-          "isUnique": false,
-          "isSparse": false,
-          "isPartial": false,
-          "indexVersion": 2,
-          "direction": "forward",
-          "indexBounds": {
-            "player_id": ["[502670, 502670]"],
-            "date": ["[MaxKey, MinKey]"],
-            "goals": ["[inf, 1]"]
-          }
+        "stage": "IXSCAN",
+        "nss": "McTomminay.Player_Stats",
+        "keyPattern": {
+          "player_id": 1,
+          "date": -1,
+          "goals": -1
+        },
+        "indexName": "player_id_1_date_-1_goals_-1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "player_id": [],
+          "date": [],
+          "goals": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "player_id": ["[56416, 56416]"],
+          "date": ["[MaxKey, MinKey]"],
+          "goals": ["[inf, 1]"]
         }
       }
     },
@@ -57,92 +53,80 @@
   },
   "executionStats": {
     "executionSuccess": true,
-    "nReturned": 10,
-    "executionTimeMillis": 0,
-    "executionTimeMicros": 433,
-    "totalKeysExamined": 23,
-    "totalDocsExamined": 10,
+    "nReturned": 153,
+    "executionTimeMillis": 50,
+    "executionTimeMicros": 50033,
+    "totalKeysExamined": 561,
+    "totalDocsExamined": 153,
     "executionStages": {
       "isCached": false,
-      "stage": "LIMIT",
-      "nReturned": 10,
-      "executionTimeMillisEstimate": 0,
-      "works": 24,
-      "advanced": 10,
-      "needTime": 13,
+      "stage": "FETCH",
+      "nReturned": 153,
+      "executionTimeMillisEstimate": 45,
+      "works": 561,
+      "advanced": 153,
+      "needTime": 407,
       "needYield": 0,
-      "saveState": 0,
-      "restoreState": 0,
+      "saveState": 2,
+      "restoreState": 2,
       "isEOF": 1,
-      "limitAmount": 10,
+      "nss": "McTomminay.Player_Stats",
+      "docsExamined": 153,
+      "alreadyHasObj": 0,
       "inputStage": {
-        "stage": "FETCH",
-        "nReturned": 10,
+        "stage": "IXSCAN",
+        "nReturned": 153,
         "executionTimeMillisEstimate": 0,
-        "works": 23,
-        "advanced": 10,
-        "needTime": 13,
+        "works": 561,
+        "advanced": 153,
+        "needTime": 407,
         "needYield": 0,
-        "saveState": 0,
-        "restoreState": 0,
-        "isEOF": 0,
-        "nss": "McTominay.Player_Stats",
-        "docsExamined": 10,
-        "alreadyHasObj": 0,
-        "inputStage": {
-          "stage": "IXSCAN",
-          "nReturned": 10,
-          "executionTimeMillisEstimate": 0,
-          "works": 23,
-          "advanced": 10,
-          "needTime": 13,
-          "needYield": 0,
-          "saveState": 0,
-          "restoreState": 0,
-          "isEOF": 0,
-          "nss": "McTominay.Player_Stats",
-          "keyPattern": {
-            "player_id": 1,
-            "date": -1,
-            "goals": -1
-          },
-          "indexName": "player_id_1_date_-1_goals_-1",
-          "isMultiKey": false,
-          "multiKeyPaths": {
-            "player_id": [],
-            "date": [],
-            "goals": []
-          },
-          "isUnique": false,
-          "isSparse": false,
-          "isPartial": false,
-          "indexVersion": 2,
-          "direction": "forward",
-          "indexBounds": {
-            "player_id": ["[502670, 502670]"],
-            "date": ["[MaxKey, MinKey]"],
-            "goals": ["[inf, 1]"]
-          },
-          "keysExamined": 23,
-          "seeks": 14,
-          "dupsTested": 0,
-          "dupsDropped": 0,
-          "peakTrackedMemBytes": 0
-        }
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "nss": "McTomminay.Player_Stats",
+        "keyPattern": {
+          "player_id": 1,
+          "date": -1,
+          "goals": -1
+        },
+        "indexName": "player_id_1_date_-1_goals_-1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "player_id": [],
+          "date": [],
+          "goals": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "player_id": ["[56416, 56416]"],
+          "date": ["[MaxKey, MinKey]"],
+          "goals": ["[inf, 1]"]
+        },
+        "keysExamined": 561,
+        "seeks": 408,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
       }
     }
   },
-  "queryShapeHash": "AB90C40799D2A689445D590964EB82B10222B78B0B6064A2FAA8D00BCA76E217",
+  "queryShapeHash": "CBEF3B8610EDA3071B816C76D3FB796E4C1DBAA29AA51AFB2B837B1757312B1D",
   "command": {
     "find": "Player_Stats",
     "filter": {
-      "player_id": 502670,
+      "player_id": 56416,
       "goals": { "$gte": 1 }
     },
+    "sort": { "date": -1 },
     "skip": 0,
-    "limit": 10,
+    "limit": 0,
     "maxTimeMS": 60000,
-    "$db": "McTominay"
+    "$db": "McTomminay"
   },
   "serverInfo": {
     "host": "BCTheKingPC",
