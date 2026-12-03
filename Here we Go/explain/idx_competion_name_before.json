@@ -1,0 +1,80 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "PW_DMS.clubs",
+    "parsedQuery": {
+      "competition_id": { "$eq": "IT1" }
+    },
+    "indexFilterSet": false,
+    "queryHash": "9AB66C7D",
+    "planCacheShapeHash": "9AB66C7D",
+    "planCacheKey": "7B1F0F1B",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 209,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "competition_id": { "$eq": "IT1" }
+      },
+      "nss": "PW_DMS.clubs",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 39,
+    "executionTimeMillis": 1,
+    "executionTimeMicros": 1107,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 796,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "competition_id": { "$eq": "IT1" }
+      },
+      "nReturned": 39,
+      "executionTimeMillisEstimate": 0,
+      "works": 797,
+      "advanced": 39,
+      "needTime": 757,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "PW_DMS.clubs",
+      "direction": "forward",
+      "docsExamined": 796,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "9A3D573EFCEE27D841CA7C49C3CBE189CDB13B839F29A84ACE32A0288C66D608",
+  "command": {
+    "find": "clubs",
+    "filter": { "competition_id": "IT1" },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "PW_DMS"
+  },
+  "serverInfo": {
+    "host": "f1b174632ab4",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

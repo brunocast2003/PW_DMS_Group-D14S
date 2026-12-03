@@ -1,0 +1,118 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "PW_DMS.clubs",
+    "parsedQuery": {
+      "competition_id": { "$eq": "IT1" }
+    },
+    "indexFilterSet": false,
+    "queryHash": "9AB66C7D",
+    "planCacheShapeHash": "9AB66C7D",
+    "planCacheKey": "DDBBEBFC",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 257,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "PW_DMS.clubs",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "PW_DMS.clubs",
+        "keyPattern": { "competition_id": 1 },
+        "indexName": "idx_competition_name",
+        "isMultiKey": false,
+        "multiKeyPaths": { "competition_id": [] },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "competition_id": ["[\"IT1\", \"IT1\"]"]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 39,
+    "executionTimeMillis": 2,
+    "executionTimeMicros": 2007,
+    "totalKeysExamined": 39,
+    "totalDocsExamined": 39,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 39,
+      "executionTimeMillisEstimate": 0,
+      "works": 40,
+      "advanced": 39,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "PW_DMS.clubs",
+      "docsExamined": 39,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 39,
+        "executionTimeMillisEstimate": 0,
+        "works": 40,
+        "advanced": 39,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "PW_DMS.clubs",
+        "keyPattern": { "competition_id": 1 },
+        "indexName": "idx_competition_name",
+        "isMultiKey": false,
+        "multiKeyPaths": { "competition_id": [] },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "competition_id": ["[\"IT1\", \"IT1\"]"]
+        },
+        "keysExamined": 39,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "9A3D573EFCEE27D841CA7C49C3CBE189CDB13B839F29A84ACE32A0288C66D608",
+  "command": {
+    "find": "clubs",
+    "filter": { "competition_id": "IT1" },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "PW_DMS"
+  },
+  "serverInfo": {
+    "host": "f1b174632ab4",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
