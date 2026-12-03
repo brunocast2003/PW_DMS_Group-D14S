@@ -1,0 +1,190 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "DMS_.players",
+    "parsedQuery": {
+      "$and": [
+        {
+          "profile.position": {
+            "$eq": "Defender"
+          }
+        },
+        {
+          "profile.contract_expires": {
+            "$lte": "2026-06-30"
+          }
+        },
+        {
+          "profile.contract_expires": {
+            "$gte": "2025-07-01"
+          }
+        },
+        {
+          "profile.club_name": {
+            "$not": { "$in": [null, "Retired"] }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "C64E8A7E",
+    "planCacheShapeHash": "C64E8A7E",
+    "planCacheKey": "031E8CCD",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 320,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "profile.peak_valuation_eur": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "profile.position": {
+                "$eq": "Defender"
+              }
+            },
+            {
+              "profile.contract_expires": {
+                "$lte": "2026-06-30"
+              }
+            },
+            {
+              "profile.contract_expires": {
+                "$gte": "2025-07-01"
+              }
+            },
+            {
+              "profile.club_name": {
+                "$not": {
+                  "$in": [null, "Retired"]
+                }
+              }
+            }
+          ]
+        },
+        "nss": "DMS_.players",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1213,
+    "executionTimeMillis": 65,
+    "executionTimeMicros": 65044,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 50150,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 1213,
+      "executionTimeMillisEstimate": 55,
+      "works": 51365,
+      "advanced": 1213,
+      "needTime": 50151,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 3,
+      "isEOF": 1,
+      "sortPattern": {
+        "profile.peak_valuation_eur": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 3263675,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 3263675,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "profile.position": {
+                "$eq": "Defender"
+              }
+            },
+            {
+              "profile.contract_expires": {
+                "$lte": "2026-06-30"
+              }
+            },
+            {
+              "profile.contract_expires": {
+                "$gte": "2025-07-01"
+              }
+            },
+            {
+              "profile.club_name": {
+                "$not": {
+                  "$in": [null, "Retired"]
+                }
+              }
+            }
+          ]
+        },
+        "nReturned": 1213,
+        "executionTimeMillisEstimate": 46,
+        "works": 50151,
+        "advanced": 1213,
+        "needTime": 48937,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "nss": "DMS_.players",
+        "direction": "forward",
+        "docsExamined": 50150,
+        "seeks": 0
+      }
+    }
+  },
+  "queryShapeHash": "B299F71ECC70C7FE1FE03B047AC1D33E5F22A30E57FC85B22B46CFEC29E53D82",
+  "peakTrackedMemBytes": 3263675,
+  "command": {
+    "find": "players",
+    "filter": {
+      "profile.position": "Defender",
+      "profile.contract_expires": {
+        "$gte": "2025-07-01",
+        "$lte": "2026-06-30"
+      },
+      "profile.club_name": {
+        "$nin": ["Retired", null]
+      }
+    },
+    "sort": { "profile.peak_valuation_eur": -1 },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "DMS_"
+  },
+  "serverInfo": {
+    "host": "9401f01d8203",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
