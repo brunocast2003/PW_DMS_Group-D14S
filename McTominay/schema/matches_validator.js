@@ -1,4 +1,5 @@
-db.createCollection("Matches", {
+db.runCommand({
+  collMod: "Matches",
   validator: {
     $jsonSchema: {
       bsonType: 'object',
@@ -30,44 +31,20 @@ db.createCollection("Matches", {
         },
         home_club: {
           bsonType: 'object',
-          required: [
-            'club_id',
-            'name',
-            'goals'
-          ],
+          required: ['club_id', 'name', 'goals'],
           properties: {
-            club_id: {
-              bsonType: 'int'
-            },
-            name: {
-              bsonType: 'string',
-              minLength: 1
-            },
-            goals: {
-              bsonType: 'int',
-              minimum: 0
-            }
+            club_id: { bsonType: 'int' },
+            name: { bsonType: 'string', minLength: 1 },
+            goals: { bsonType: 'int', minimum: 0 }
           }
         },
         away_club: {
           bsonType: 'object',
-          required: [
-            'club_id',
-            'name',
-            'goals'
-          ],
+          required: ['club_id', 'name', 'goals'],
           properties: {
-            club_id: {
-              bsonType: 'int'
-            },
-            name: {
-              bsonType: 'string',
-              minLength: 1
-            },
-            goals: {
-              bsonType: 'int',
-              minimum: 0
-            }
+            club_id: { bsonType: 'int' },
+            name: { bsonType: 'string', minLength: 1 },
+            goals: { bsonType: 'int', minimum: 0 }
           }
         },
         events: {
@@ -75,5 +52,7 @@ db.createCollection("Matches", {
         }
       }
     }
-  }
+  },
+  validationLevel: "strict",
+  validationAction: "error"
 });

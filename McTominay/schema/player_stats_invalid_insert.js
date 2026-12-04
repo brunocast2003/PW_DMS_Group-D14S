@@ -1,4 +1,4 @@
-db.appearances.insertOne({
+db.Player_Stats.insertOne({
   game_id: 1042,
   player_id: 78,
   club_id: 5,

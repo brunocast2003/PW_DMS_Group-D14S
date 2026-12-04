@@ -1,3 +1,4 @@
+# Cartelle
 ## Crud
 La cartella "crud" contiene una serie di possibili interrogazioni del database valide ed inerenti allo scopo per cui è progettato. Include inserimenti, modifiche, eliminazioni, upsert, ricerche, classificazioni, filtri  
 
@@ -22,5 +23,6 @@ La cartella "queries" contiene 3 query e 3 pipeline di aggregazione che sono sta
 La cartella "sample" contiene i file sample che sono stati ottenuti effettuando una operazione di aggregazione con $sample su MongoDB Compass. Tuttavia funziona alla perfezione anche il comando mostrato nella relazione: db.collection.aggregate([ { $sample: { size: 1000 } } ])  
 
 ## Schema
-La cartella "schema" contiene i file Matches_Validator.js e Player_Stats_Validator.js, pensati per essere avviati da mongosh per imporre tutti i vincoli di inserimento nelle collezioni rispettive  
-Alternativamente, copiare solo il blocco {$jsonSchema{...}} ed incollarlo nella sezione "Validation" di MongoDB Compass
+La cartella "schema" contiene i file Matches_Validator.js e Player_Stats_Validator.js, pensati per essere avviati da mongosh per imporre tutti i vincoli di inserimento nelle collezioni rispettive già esistenti  
+Alternativamente, copiare solo il blocco {$jsonSchema{...}} ed incollarlo nella sezione "Validation" di MongoDB Compass  
+In entrambi i casi è necessario possedere le collezioni di riferimento

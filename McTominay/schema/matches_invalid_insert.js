@@ -1,4 +1,4 @@
-db.matches.insertOne({
+db.Matches.insertOne({
   game_id: 1042,
   competition_id: "IT1",
   season: 1899,                // sotto il minimo (1900)

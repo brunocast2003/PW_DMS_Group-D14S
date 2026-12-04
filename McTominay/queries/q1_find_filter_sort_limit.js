@@ -32,6 +32,6 @@ db.Matches.find(
     "away_club.goals": 1
   }
 )
-  .sort({ date: 1 })
+  .sort({ date: -1 })
   .limit(10)
   .toArray();
