@@ -13,3 +13,43 @@ db.players.aggregate([
     }
   }
 ]);
+
+/* risultato della pipeline
+
+  {
+  "_id": 88755,
+  "full_name": "Kevin De Bruyne",
+  "peak": 150000000,
+  "position": "Midfield",
+  "club_name": "SSC Napoli"
+}
+{
+  "_id": 96341,
+  "full_name": "Romelu Lukaku",
+  "peak": 100000000,
+  "position": "Attack",
+  "club_name": "SSC Napoli"
+}
+  {
+  "_id": 133964,
+  "full_name": "Lorenzo Insigne",
+  "peak": 75000000,
+  "position": "Attack",
+  "club_name": "SSC Napoli"
+}
+  {
+  "_id": 610442,
+  "full_name": "Rasmus Højlund",
+  "peak": 65000000,
+  "position": "Attack",
+  "club_name": "SSC Napoli"
+}
+  {
+  "_id": 386446,
+  "full_name": "Alessandro Buongiorno",
+  "peak": 50000000,
+  "position": "Defender",
+  "club_name": "SSC Napoli"
+}
+
+*/
