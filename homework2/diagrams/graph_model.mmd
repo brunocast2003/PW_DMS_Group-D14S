@@ -1,0 +1,15 @@
+%% Diagramma modello Neo4j unificato D14S (Here we Go + McTominay)
+flowchart LR
+  Player((Player))
+  Club((Club))
+  Competition((Competition))
+  Match((Match))
+
+  Player -->|CURRENTLY_AT| Club
+  Player -->|TRANSFERRED_TO| Club
+  Club -->|IN_COMPETITION| Competition
+  Match -->|HOME_TEAM| Club
+  Match -->|AWAY_TEAM| Club
+  Match -->|IN_COMPETITION| Competition
+  Player -->|APPEARED_IN| Match
+  Player -->|SCORED| Match

@@ -1,0 +1,13 @@
+NODE COUNTS (post-load; matches/stats lab subset):
+Club 2086 (796 from clubs.json + clubs created from match home/away)
+Competition 61
+Match 30000
+Player 50151
+REL COUNTS:
+APPEARED_IN 150000
+AWAY_TEAM 30000
+CURRENTLY_AT 47164
+HOME_TEAM 30000
+IN_COMPETITION 30796
+SCORED 73732
+TRANSFERRED_TO 182477
