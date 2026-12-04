@@ -221,27 +221,27 @@ club - anteprima
 
 **Query 1 – confronto \+ proiezione**
 
-File: query1\_comparison\_projection.js
+  File: query1\_comparison\_projection.js
 
-Operatori: \$gt (confronto); proiezione dei soli campi scout.
+  Operatori: \$gt (confronto); proiezione dei soli campi scout.
 
-Scopo: elenco giocatori con peak\_valuation\_eur \> 50.000.000.
+  Scopo: elenco giocatori con peak\_valuation\_eur \> 50.000.000.
 
 **Query 2 – logici \+ sort \+ limit**
 
-File: query2\_logical\_sort\_limit.js
+  File: query2\_logical\_sort\_limit.js
 
-Operatori: \$and, \$in, \$gte; sort; limit (paginazione).
+  Operatori: \$and, \$in, \$gte; sort; limit (paginazione).
 
-Scopo: top 10 centrocampisti/attaccanti nati dal 1995 in poi per peak valuation (valutazione più alta avuta in carriera).
+  Scopo: top 10 centrocampisti/attaccanti nati dal 1995 in poi per peak valuation (valutazione più alta avuta in carriera).
 
 **Query 3 – array (\$elemMatch) \+ proiezione**
 
-File: query3\_array\_elemMatch.js
+  File: query3\_array\_elemMatch.js
 
-Operatori: \$elemMatch su transfers\_history (array); confronto \$gt sulla fee.
+  Operatori: \$elemMatch su transfers\_history (array); confronto \$gt sulla fee.
 
-Scopo: chi ha almeno un trasferimento a Napoli con fee \> 10M.
+  Scopo: chi ha almeno un trasferimento a Napoli con fee \> 10M.
 
  
 
@@ -258,9 +258,8 @@ top 5 peak valuation per club (es. Napoli 6195).	File: pipeline\_A.js
 | \$limit | Taglia ai top 5 risultati. |
 | \$project | Proietta solo i campi utili alla scheda scout. |
 
- 
 
-L**'ordine degli stage influisce sulle prestazioni?** Sì: anticipare `$match` e `$limit` prima di `$project` riduce subito i documenti elaborati e sfrutta l’indice su `profile.club_id`. 
+  **L'ordine degli stage influisce sulle prestazioni?** Sì: anticipare `$match` e `$limit` prima di `$project` riduce subito i documenti elaborati e sfrutta l’indice su `profile.club_id`. 
 
 **Pipeline B – fee medie per stagione (\$unwind)**
 
@@ -275,10 +274,9 @@ File: pipeline\_B.js
 | \$sort | Ordina le stagioni per fee media decrescente. |
 | \$limit | Mostra le top 10 stagioni. |
 
-**L'ordine degli stage influisce sulle prestazioni?** Sì: mettere `$match` e `$limit` prima di stage costosi riduce i documenti in memoria (un pre-`$match` prima di `$unwind` eviterebbe inoltre di espandere giocatori senza trasferimenti onerosi). 
+  **L'ordine degli stage influisce sulle prestazioni?** Sì: mettere `$match` e `$limit` prima di stage costosi riduce i documenti in memoria (un pre-`$match` prima di `$unwind` eviterebbe inoltre di espandere giocatori senza trasferimenti onerosi). 
 
  
-
 **Pipeline C con \$lookup:** 
 
 Arricchisce il profilo dei top player (peak valuation \>= 30M) con i dati del club attuale.   File: pipeline\_C.js
@@ -289,7 +287,8 @@ Arricchisce il profilo dei top player (peak valuation \>= 30M) con i dati del cl
 | \$lookup | Collega ciascun giocatore al documento del club attuale (`profile.club_id` → `clubs._id`).  |
 | \$project | Estrae solo i dati anagrafici del giocatore e le info principali del club (stadio, lega).  |
 
-**L'ordine degli stage influisce sulle prestazioni?** Sì: filtrare con `$match` (e limitare i record) prima di `$lookup` evita di eseguire join inutili su tutti i documenti della collezione `players`. 
+  **L'ordine degli stage influisce sulle prestazioni?** Sì: filtrare con `$match` (e limitare i record) prima di `$lookup` evita di eseguire join inutili su tutti i documenti della collezione `players`. 
+
 
 # **7\. Riflessione critica e uso dell'AI (max 250 parole)**
 
