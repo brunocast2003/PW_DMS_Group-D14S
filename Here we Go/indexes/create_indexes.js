@@ -1,50 +1,63 @@
 // Indici Here we Go – players & clubs
 
-// OP2 – peak valuation per club (ESR: Equality + Sort)
+// OP1: Ricerca rapida giocatore per nome completo
+db.players.createIndex(
+  { "full_name": 1 },
+  { name: "idx_full_name" }
+);
+
+// OP2: Top player per peak valuation di un club
 db.players.createIndex(
   { "profile.club_id": 1, "profile.peak_valuation_eur": -1 },
   { name: "idx_club_peak_val" }
 );
 
-// OP5 – club per campionato ordinati per nome
+// OP6: Scouting parametri zero per ruolo, ordinati per peak valuation
+db.players.createIndex(
+  {
+    "profile.position": 1,
+    "profile.peak_valuation_eur": -1,
+    "profile.contract_expires": 1
+  },
+  { name: "idx_position_peak_contract" }
+);
+
+// OP7: ricarca giovani talenti
+db.players.createIndex(
+  {
+    "profile.sub_position": 1,
+    "profile.peak_valuation_eur": -1,
+    "bio.date_of_birth": 1
+  },
+  {
+    name: "idx_position_peak_birth"
+  }
+);
+
+// Analisi geografica su città di nascita
+db.players.createIndex(
+  { "bio.birth_city_location": "2dsphere" },
+  {
+    name: "idx_birth_city_location",
+    partialFilterExpression: { "bio.birth_city_location": { $exists: true } }
+  }
+);
+
+// OP5: Lista squadre di un campionato ordinate alfabeticamente 
 db.clubs.createIndex(
-  { competition_id: 1, name: 1 },
+  { "competition_id": 1, "name": 1 },
   { name: "idx_competition_name" }
 );
 
-// Top player per ruolo
-db.players.createIndex(
-  { "profile.position": 1, "profile.peak_valuation_eur": -1 },
-  { name: "idx_position_peak" }
-);
-
-// Scouting per paese di nascita
-db.players.createIndex(
-  { "bio.country_of_birth": 1, "profile.peak_valuation_eur": -1 },
-  { name: "idx_birth_country_peak" }
-);
-
-// Multikey: chi è arrivato in un club (transfers_history)
-db.players.createIndex(
-  { "transfers_history.to_club_id": 1, "transfers_history.date": -1 },
-  { name: "idx_transfers_to_club_date" }
-);
-
-// Club per campionato ordinati per capienza stadio
-db.clubs.createIndex(
-  { competition_id: 1, "stadium.capacity": -1 },
-  { name: "idx_competition_capacity" }
-);
-
-// Filtro età / generazioni
-db.players.createIndex(
-  { "bio.date_of_birth": 1 },
-  { name: "idx_date_of_birth" }
-);
-
-// OP3 – densità territoriale / club vicino a un punto (GeoJSON)
-// Richiede stadium.location = { type: "Point", coordinates: [lon, lat] }
+// OP3: Analisi geografica e densità stadi nel raggio di N km
 db.clubs.createIndex(
   { "stadium.location": "2dsphere" },
-  { name: "idx_stadium_2dsphere" }
+  {
+    name: "idx_stadium_location",
+    partialFilterExpression: { "stadium.location": { $exists: true } }
+  }
 );
+
+
+
+
