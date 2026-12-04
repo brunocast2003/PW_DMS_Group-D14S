@@ -1,0 +1,214 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "PW_DMS.players",
+          "parsedQuery": {
+            "$and": [
+              {
+                "profile.club_id": { "$eq": 6195 }
+              },
+              {
+                "market_valuations.0": {
+                  "$exists": true
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "389CACA8",
+          "planCacheShapeHash": "389CACA8",
+          "planCacheKey": "0E02A25D",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 118,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "_id": 1,
+              "full_name": 1,
+              "market_valuations.value_eur": 1,
+              "profile.club_name": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "profile.club_id": {
+                      "$eq": 6195
+                    }
+                  },
+                  {
+                    "market_valuations.0": {
+                      "$exists": true
+                    }
+                  }
+                ]
+              },
+              "nss": "PW_DMS.players",
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 93,
+          "executionTimeMillis": 69,
+          "executionTimeMicros": 69960,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 50150,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 93,
+            "executionTimeMillisEstimate": 29,
+            "works": 50151,
+            "advanced": 93,
+            "needTime": 50057,
+            "needYield": 0,
+            "saveState": 7,
+            "restoreState": 6,
+            "isEOF": 1,
+            "transformBy": {
+              "_id": 1,
+              "full_name": 1,
+              "market_valuations.value_eur": 1,
+              "profile.club_name": 1
+            },
+            "peakTrackedMemBytes": 0,
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "profile.club_id": {
+                      "$eq": 6195
+                    }
+                  },
+                  {
+                    "market_valuations.0": {
+                      "$exists": true
+                    }
+                  }
+                ]
+              },
+              "nReturned": 93,
+              "executionTimeMillisEstimate": 25,
+              "works": 50151,
+              "advanced": 93,
+              "needTime": 50057,
+              "needYield": 0,
+              "saveState": 7,
+              "restoreState": 6,
+              "isEOF": 1,
+              "nss": "PW_DMS.players",
+              "direction": "forward",
+              "docsExamined": 50150,
+              "seeks": 0
+            }
+          }
+        }
+      },
+      "nReturned": 93,
+      "executionTimeMillisEstimate": 47
+    },
+    {
+      "$addFields": {
+        "current_valuation_eur": {
+          "$last": [
+            "$market_valuations.value_eur"
+          ]
+        }
+      },
+      "nReturned": 93,
+      "executionTimeMillisEstimate": 57,
+      "expressionEvaluationPeakMemoryBytes": 0
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "current_valuation_eur": -1
+        },
+        "limit": 1
+      },
+      "totalDataSizeSortedBytesEstimate": 0,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 57,
+      "peakTrackedMemBytes": 0
+    },
+    {
+      "$project": {
+        "_id": true,
+        "full_name": true,
+        "current_valuation_eur": true,
+        "profile": { "club_name": true }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 57,
+      "expressionEvaluationPeakMemoryBytes": 0
+    }
+  ],
+  "queryShapeHash": "EBDAF3D9860EF2FC7DC3D8B5AD46C1D48F905995D68F409D264F45832BD423B6",
+  "serverInfo": {
+    "host": "f1b174632ab4",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "players",
+    "pipeline": [
+      {
+        "$match": {
+          "profile.club_id": 6195,
+          "market_valuations.0": {
+            "$exists": true
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "current_valuation_eur": {
+            "$last": "$market_valuations.value_eur"
+          }
+        }
+      },
+      {
+        "$sort": { "current_valuation_eur": -1 }
+      },
+      { "$limit": 1 },
+      {
+        "$project": {
+          "full_name": 1,
+          "profile.club_name": 1,
+          "current_valuation_eur": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "maxTimeMS": 60000,
+    "$db": "PW_DMS"
+  },
+  "ok": 1
+}

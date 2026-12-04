@@ -1,0 +1,189 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "PW_DMS.players",
+    "parsedQuery": {
+      "$and": [
+        {
+          "profile.sub_position": {
+            "$eq": "Centre-Back"
+          }
+        },
+        {
+          "bio.date_of_birth": {
+            "$gte": "2002-01-01"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "87D06A07",
+    "planCacheShapeHash": "87D06A07",
+    "planCacheKey": "ADC77911",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 314,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "profile.peak_valuation_eur": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "PROJECTION_DEFAULT",
+        "transformBy": {
+          "full_name": 1,
+          "bio.date_of_birth": 1,
+          "bio.citizenship": 1,
+          "profile.club_name": 1,
+          "profile.peak_valuation_eur": 1
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "profile.sub_position": {
+                  "$eq": "Centre-Back"
+                }
+              },
+              {
+                "bio.date_of_birth": {
+                  "$gte": "2002-01-01"
+                }
+              }
+            ]
+          },
+          "nss": "PW_DMS.players",
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2508,
+    "executionTimeMillis": 146,
+    "executionTimeMicros": 146903,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 50150,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 2508,
+      "executionTimeMillisEstimate": 127,
+      "works": 52660,
+      "advanced": 2508,
+      "needTime": 50151,
+      "needYield": 0,
+      "saveState": 7,
+      "restoreState": 7,
+      "isEOF": 1,
+      "sortPattern": {
+        "profile.peak_valuation_eur": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 530422,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledRecords": 0,
+      "spilledBytes": 0,
+      "spilledDataStorageSize": 0,
+      "peakTrackedMemBytes": 530422,
+      "inputStage": {
+        "stage": "PROJECTION_DEFAULT",
+        "nReturned": 2508,
+        "executionTimeMillisEstimate": 115,
+        "works": 50151,
+        "advanced": 2508,
+        "needTime": 47642,
+        "needYield": 0,
+        "saveState": 7,
+        "restoreState": 7,
+        "isEOF": 1,
+        "transformBy": {
+          "full_name": 1,
+          "bio.date_of_birth": 1,
+          "bio.citizenship": 1,
+          "profile.club_name": 1,
+          "profile.peak_valuation_eur": 1
+        },
+        "peakTrackedMemBytes": 0,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "profile.sub_position": {
+                  "$eq": "Centre-Back"
+                }
+              },
+              {
+                "bio.date_of_birth": {
+                  "$gte": "2002-01-01"
+                }
+              }
+            ]
+          },
+          "nReturned": 2508,
+          "executionTimeMillisEstimate": 103,
+          "works": 50151,
+          "advanced": 2508,
+          "needTime": 47642,
+          "needYield": 0,
+          "saveState": 7,
+          "restoreState": 7,
+          "isEOF": 1,
+          "nss": "PW_DMS.players",
+          "direction": "forward",
+          "docsExamined": 50150,
+          "seeks": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "0D5AF3E539194D0F9D2420A22650E79E236DEC32A969C1B205CF4009A8B80F97",
+  "peakTrackedMemBytes": 530422,
+  "command": {
+    "find": "players",
+    "filter": {
+      "profile.sub_position": "Centre-Back",
+      "bio.date_of_birth": {
+        "$gte": "2002-01-01"
+      }
+    },
+    "sort": { "profile.peak_valuation_eur": -1 },
+    "projection": {
+      "full_name": 1,
+      "bio.date_of_birth": 1,
+      "bio.citizenship": 1,
+      "profile.club_name": 1,
+      "profile.peak_valuation_eur": 1
+    },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "PW_DMS"
+  },
+  "serverInfo": {
+    "host": "f1b174632ab4",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
