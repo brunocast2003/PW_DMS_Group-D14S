@@ -36,7 +36,7 @@ Per lavorare con il dataset abbiamo eseguito alcuni script di preprocessing (fil
 ## **Relazione 1**
 
 * **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
-* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
+* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per **data**.  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
    - OP1, scheda completa del calciatore in una sola lettura  
    - OP2, andamento delle quotazioni nel tempo  
@@ -153,8 +153,6 @@ club - anteprima
 
 # **3\. Validazione**
 
-*Per ogni collezione, spiegare i vincoli imposti nel validatore e il motivo di ciascuno, ad esempio, quale errore nei dati previene. Indicare anche un vincolo che si è deciso di non imporre, e perché.*
-
 **Collezione Players**
 
 * **Campi obbligatori** (`_id`, `full_name`, `bio`, `profile`) e `additionalProperties: false`: prevengono schede incomplete o errori di battitura nei nomi dei campi.  
@@ -167,9 +165,9 @@ club - anteprima
 
 **Collezione Clubs**
 
-* Campi obbligatori (\_id, name, competition\_id, squad\_stats, stadium) e additionalProperties: false: prevengono club senza identità/campionato o campi inventati.  
-* Tipi e range (market\_value\_eur \>= 0, squad\_size 0–80, foreigners\_percentage 0–100, stadium.capacity \>= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.  
-* Pattern su competition\_id (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
+* **Campi obbligatori** (`_id`, `name`, `competition_id`, `squad_stats`, `stadium`) e `additionalProperties: false`: prevengono club senza identità/campionato o campi inventati.  
+* **Tipi e range** (`market_value_eur` >= 0, `squad_size` 0–80, `foreigners_percentage` 0–100, `stadium.capacity` >= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.  
+* **Pattern** su `competition_id` (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
 
 
   **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è “**MongoServerError:** Document failed validation” (messaggio completo in “Here we Go\\schema\\error\_message\_club\_insert.txt”)
