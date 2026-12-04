@@ -36,7 +36,7 @@ Per lavorare con il dataset abbiamo eseguito alcuni script di preprocessing (fil
 ## **Relazione 1**
 
 * **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
-* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
+* **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per **data**.  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
    - OP1, scheda completa del calciatore in una sola lettura  
    - OP2, andamento delle quotazioni nel tempo  
