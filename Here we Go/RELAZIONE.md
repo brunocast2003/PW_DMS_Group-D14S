@@ -26,6 +26,8 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 | OP3 | Confrontare la densità di squadre in territori diversi | R | Bassa | Filtro: competition_id, stadium.location | Operazione analitica/geografica usata di rado poiché serve per studi territoriali o scouting di area, non per il lavoro quotidiano su singoli giocatori; stimata bassa (poche volte al mese o a stagione). |
 | OP4 | Aggiornamento delle carriere dei calciatori | W | Bassa | Filtro: _id | Ogni sessione di calciomercato, vengono aggiornati i dati dei calciatori, se hanno cambiato squadra o se la loro valutazione è salita/diminuita, eseguita poche volte l’anno. |
 | OP5 | stilare una lista di squadre di un campionato con le loro info | R | Media | Filtro: competition_id Sort: name ASC | Conoscere le squadre che giocano in un campionato, sapere la posizione dello stadio e del territorio dove sono situate è utile per capire anche i giocatori delle giovanili che potrebbero acquistare, una ricerca eseguita quasi ogni mese  |
+| OP6 | cercare giocatori di un determinato ruolo con contratto in scadenza entro una data, ordinati per valuation più alta | R | Media | Filtro: profile.position, profile.contract_expires; Sort: profile.peak_valuation_eur DESC  | Individuare giocatori in scadenza è fondamentale per gli scout alla ricerca di occasioni a costo zero; operazione eseguita alcune volte a settimana.  |
+| OP7 | Cercare giovani giocatori di un ruolo specifico nati dopo una certa data, ordinati per valutazione  | R | Media |  Filtro: profile.sub_position, bio.date_of_birth; Sort: profile.peak_valuation_eur DESC  | Operazione tipica dello scouting per individuare i migliori prospetti under in un ruolo specifico; eseguita alcune volte a settimana durante le finestre di mercato.  |
 
 # **2\. Modellazione (max 120 parole per relazione)**
 
@@ -178,8 +180,9 @@ club - anteprima
 | :---- | :---- | :---- |
 | Create giocatore | Here we Go\\crud\\create\_player.js | — |
 | Read trasferimenti giocatore | Here we Go\\crud\\op1\_read\_transfers.js | OP1 |
-| Read valutazione massima di un giocatore per club | Here we Go\\crud\\op2\_read\_peak\_by\_club.js | OP2 |
+| Read peak valuation per club | Here we Go\\crud\\op2\_read\_peak\_by\_club.js | OP2 |
 | Update carriera (club \+ transfer \+ valuation) | Here we Go\\crud\\op4\_update\_career.js | OP4 |
+| Update carriera (club \+ transfer \+ valuation) \- Upsert | Here we Go\\crud\\op4\_update\_career\_UPSERT.js | OP4 |
 | Read club per campionato | Here we Go\\crud\\op5\_read\_clubs\_by\_competition.js | OP5 |
 | Delete giocatore di test | Here we Go\\crud\\delete\_player.js | — |
 
@@ -188,12 +191,29 @@ club - anteprima
 
 # **5\. Indici (max 100 parole per indice)**
 
-| Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-|  |  |  |  |  |  |  |  |
+| Indice | OP servite | Stage prima → dopo | docs Examined prima → dopo | keys Examined | nReturned | ms prima → dopo | File explain (Here we go/explain/) |
+| :---: | :---: | :---: | :---- | :---: | :---: | :---: | :---: |
+| `idx_full_name (full_name:1)`  | OP1 | COLLSCAN \-\> IXSCAN-FETCH | 50150 \-\> 1 | 0 \-\> 1  | 1 \-\> 1 | 92 \-\> 0 | idx\_full\_name\_before.json idx\_full\_name\_after.json  |
+| `idx_club_id (profile.club_id:1)` | OP2 | COLLSCAN \-\> IXSCAN-FETCH | 50150 \-\> 98 | 0 \-\> 98 | 1 \-\> 1 | 69 \-\> 2 | idx\_club\_id\_before.json idx\_club\_id\_after.json  |
+| `idx_competition_name (competition_id:1)` | OP5 | COLLSCAN \-\> IXSCAN-FETCH | 796 \-\> 39 | 0 \-\> 39 | 39 \-\> 39 | 1 \-\> 0 | idx\_competition\_name\_before.json idx\_competition\_name\_after.json  |
+| `idx.position_peak_contract (profile.position:1, profile.peak_valuation_eur:-1, profile.contract_expires:1)` | OP6 | COLLSCAN-SORT \-\> IXSCAN-FETCH | 50150 \-\> 1213 | 0 \-\> 1485 | 1213 \-\> 1213 | 125 \-\> 12 | idx\_position\_peak\_contract\_before.json idx\_position\_peak\_contract\_after.json |
+| `idx.position_peak_birth (profile.sub_position:1, profile.peak_valuation_eur:-1, bio.date_of_birth:1)` | OP7 | COLLSCAN-PROJECTION-SORT \-\> IXSCAN-FETCH-PROJECTION | 50150 \-\> 2508 | 0 \-\> 2654 | 2508 \-\> 2508 | 146 \-\> 13 | idx\_position\_peak\_birth\_before.json idx\_position\_peak\_birth\_after.json |
 
-* **Indici composti – ordine dei campi (se ESR):**  
-* **Indice scartato (e perchè):**
+**Indici semplici** 
+
+* **Indice { full\_name: 1 } (idx\_full\_name – Players):** Serve **OP1** (ricerca dei trasferimenti e della carriera di un singolo calciatore per nominativo). L'indice elimina il COLLSCAN sull'intera collezione *Players* (50.150 documenti), riducendo a 1 i documenti esaminati e abbattendo il tempo di risposta da 92 ms a 0 ms.  
+* **Indice { "profile.club\_id": 1 } (idx\_club\_id – Players):** Serve **OP2** (estrazione della rosa di un club per individuare i giocatori con la *peak valuation* più elevata). Evita la scansione completa sui 50.150 documenti di *Players*, limitando l'accesso ai soli giocatori tesserati per la squadra cercata (es. 98 documenti esaminati) e riducendo la latenza da 69 ms a 2 ms.  
+* **Indice `{ "competition_id": 1 }` (`idx_competition_name` – Clubs):** Serve **OP5** (lista delle squadre partecipanti a un campionato). L'indice singolo filtra direttamente per codice competizione evitando il `COLLSCAN` sui 796 club, riducendo i documenti esaminati a 39 e la latenza da 1 ms a 0 ms. 
+
+**Indici composti – ordine dei campi (regola ESR):**
+
+* **Indice composto ESR { "profile.position": 1, "profile.peak\_valuation\_eur": \-1, "profile.contract\_expires": 1 } (idx.position\_peak\_contract – Players):** Motiva **OP6** (ricerca di giocatori di un determinato ruolo in scadenza di contratto, ordinati per valore di mercato. Segue la regola ESR: **Equality** su profile.position (restringe al singolo reparto), **Sort** su profile.peak\_valuation\_eur: \-1 (ordina per valutazione decrescente eliminando lo stage SORT in memoria), **Range** su profile.contract\_expires (filtra le scadenze entro la data limite), portando i documenti esaminati da 50.150 a 1.213 e il tempo da 125 ms a 12 ms.  
+* **Indice composto ESR { "profile.sub\_position": 1, "profile.peak\_valuation\_eur": \-1, "bio.date\_of\_birth": 1 } (idx.position\_peak\_birth – Players):** Motiva **OP7** (scouting di giovani giocatori di un ruolo specifico nati dopo una certa data, ordinati per valutazione massima). Applica rigorosamente la regola ESR: **Equality** su profile.sub\_position (isola il ruolo specifico), **Sort** su profile.peak\_valuation\_eur: \-1 (restituisce i profili già ordinati evitando il SORT in memoria) e **Range** su bio.date\_of\_birth (applica il filtro anagrafico), riducendo i documenti esaminati da 50.150 a 2.508 e la latenza da 146 ms a 13 ms.
+
+**Indice scartato (e perché):**
+
+* Solo {profile.peak\_valuation\_eur:-1}: non filtra per club/ruolo/paese; per OP2 è inutile rispetto al compound ESR.
+
 
 # **6\. Query e aggregation**
 
