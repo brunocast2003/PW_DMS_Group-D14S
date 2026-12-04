@@ -16,7 +16,7 @@ Componenti: \[Carlo Longobardo, IE22700270\], \[Alessandro Tedesco, IE22700147\]
 # **Dominio e applicazione**
 
 Il dominio applicativo riguarda l’analisi del calciomercato e delle società calcistiche dei principali campionati europei, basato su dati estratti da Transfermarkt. L’applicazione, realizzata su MongoDB, gestisce l’anagrafica dei calciatori (ruolo, nascita, cittadinanza), l’evoluzione storica delle quotazioni di mercato, lo storico dei trasferimenti e i profili dei club, inclusi stadi e composizione delle rose. L’obiettivo è supportare analisti e scout nel consultare rapidamente la carriera di un'atleta, confrontare i flussi di mercato tra club e campionati. Casi d’uso tipici sono la lettura dei passaggi di proprietà di un calciatore e lo studio della densità geografica dei club in un’area. Il dataset include le principali leghe europee; i codici campionato (es. IT1) riflettono l’etichettatura Transfermarkt, non necessariamente l’attuale stagione in corso.
-Per lavorare con il dataset abbiamo eseguito alcuni script di preprocessing per unire le coordinate degli stadi e quelle delle città di nascita dei calciatori in una singola proprietà di tipo point utilizzabile per le query su Compass.
+Per lavorare con il dataset abbiamo eseguito alcuni script di preprocessing (file:Here we Go\import).
 
 
 # **1\. Operazioni e workload**
