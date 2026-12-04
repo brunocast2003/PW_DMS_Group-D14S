@@ -13,7 +13,7 @@ Componenti: \[Carlo Longobardo, IE22700270\], \[Alessandro Tedesco, IE22700147\]
 * 6\. Query e aggregation  
 * 7\. Riflessione critica e uso dell'AI
 
-# **Dominio e applicazione (max 150 parole)**
+# **Dominio e applicazione**
 
 Il dominio applicativo riguarda l’analisi del calciomercato e delle società calcistiche dei principali campionati europei, basato su dati estratti da Transfermarkt. L’applicazione, realizzata su MongoDB, gestisce l’anagrafica dei calciatori (ruolo, nascita, cittadinanza), l’evoluzione storica delle quotazioni di mercato, lo storico dei trasferimenti e i profili dei club, inclusi stadi e composizione delle rose. L’obiettivo è supportare analisti e scout nel consultare rapidamente la carriera di un'atleta, valutarne il percorso economico, confrontare i flussi di mercato tra club e campionati e individuare territori più promettenti in base allo storico di giocatori simili. Casi d’uso tipici sono il confronto delle peak valuation in una rosa, la lettura dei passaggi di proprietà di un calciatore e lo studio della densità geografica dei club in un’area. Il dataset include le principali leghe europee; i codici campionato (es. IT1) riflettono l’etichettatura Transfermarkt, non necessariamente l’attuale stagione in corso. 
 
@@ -29,16 +29,16 @@ Il dominio applicativo riguarda l’analisi del calciomercato e delle società c
 | OP6 | cercare giocatori di un determinato ruolo con contratto in scadenza entro una data, ordinati per valuation più alta | R | Media | Filtro: profile.position, profile.contract_expires; Sort: profile.peak_valuation_eur DESC  | Individuare giocatori in scadenza è fondamentale per gli scout alla ricerca di occasioni a costo zero; operazione eseguita alcune volte a settimana.  |
 | OP7 | Cercare giovani giocatori di un ruolo specifico nati dopo una certa data, ordinati per valutazione  | R | Media |  Filtro: profile.sub_position, bio.date_of_birth; Sort: profile.peak_valuation_eur DESC  | Operazione tipica dello scouting per individuare i migliori prospetti under in un ruolo specifico; eseguita alcune volte a settimana durante le finestre di mercato.  |
 
-# **2\. Modellazione (max 120 parole per relazione)**
+# **2\. Modellazione**
 
 ## **Relazione 1**
 
 * **Cardinalità:** (1:N) player →  `market_valuations`; (1:N) player →  `transfers_history`.   
 * **Scelta: Embedding** in `players` degli array `market_valuations` e `transfers_history`, ordinati temporalmente per data**.**  **Alternativa scartata (eventuale):** Collezioni separate `valuations` e `transfers` collegate con `$lookup`. Scartata perché le operazioni tipiche chiedono il profilo giocatore insieme allo storico, e i join a runtime sarebbero costosi.   
 * **Operazioni che motivano la scelta:**  
-* - OP1, scheda completa del calciatore in una sola lettura  
-* - OP2, andamento delle quotazioni nel tempo  
-* - OP4, storico trasferimenti (club, fee, valuation) senza join  
+   - OP1, scheda completa del calciatore in una sola lettura  
+   - OP2, andamento delle quotazioni nel tempo  
+   - OP4, storico trasferimenti (club, fee, valuation) senza join  
 * **Rischio al crescere dei dati:** Se lo storico cresce molto, il documento può avvicinarsi al limite MongoDB di 16MB; in quel caso andrebbero archiviati gli eventi più vecchi o separate le collezioni.   
 * **Esempio:** 
 
@@ -65,8 +65,8 @@ player - anteprima
 * **Cardinalità:** (1:1) club →  stadio; (1:1)  club → blocco di statistiche di rosa (`squad_stats`).   
 * **Scelta**: **Embedding**: in `clubs` annidiamo `stadium` (nome, capacity, lat, lon) e `squad_stats` (size, età media, stranieri, ecc.). Nessuna collezione `stadiums` separata.  **Alternativa scartata (eventuale)**: Collezione `stadiums` con `stadium_id` referenziato da `clubs`, oppure solo coordinate in campi piatti. Scartata perché la scheda club si legge quasi sempre insieme allo stadio e alle stats di rosa.   
 * **Operazioni che motivano la scelta:**  
-* - OP5, scheda club completa in una `find`  
-* - OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
+   - OP5, scheda club completa in una `find`  
+   - OP3, filtri geografici sullo stadio (`stadium.lat` / `stadium.lon`)  
 * **Rischio al crescere dei dati:** Basso: stadio e stats sono un sotto-documento fisso (non array che cresce). Unico rischio è duplicazione se più club condividessero lo stesso impianto (es. Olimpico) e i dati stadio andassero aggiornati in più documenti.   
 * **Esempio:**  
   	
@@ -96,8 +96,8 @@ club - anteprima
 * **Cardinalità:** (1:1) player →  `club` , il club\_id si collega con l’id della squadra  
 * **Scelta: Ibrido** tra i 2 oggetti Players e Clubs, nell’oggetto player abbiamo l’id della squadra attuale ed il nome del club (accesso più frequente), l’id ci serve come collegamento per ulteriori info sul club corrente. **Alternativa scartata (eventuale):** Aggiungere altre info del club corrente all’oggetto player, Scartata perché le info ulteriori si sarebbero duplicate per ogni giocatore che gioca nella stessa squadra.  
 * **Operazioni che motivano la scelta:**  
-* - il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
-* - capire la squadra attuale senza un `$lookup.`  
+   - il profilo del giocatore con il nome del club in cui gioca con un singolo `find.`  
+   - capire la squadra attuale senza un `$lookup.`  
 * **Rischio al crescere dei dati:** Nullo, perché la squadra attuale di un giocatore è sempre e solo 1  
 * **Esempio:**  
     
@@ -149,7 +149,7 @@ club - anteprima
 </tr>
 </table>
 
-# **3\. Validazione (max 100 parole)**
+# **3\. Validazione**
 
 *Per ogni collezione, spiegare i vincoli imposti nel validatore e il motivo di ciascuno, ad esempio, quale errore nei dati previene. Indicare anche un vincolo che si è deciso di non imporre, e perché.*
 
@@ -174,7 +174,7 @@ club - anteprima
 
   **Vincolo NON imposto e motivo:** Nessun unique su stadium.name, né obbligatorietà di market\_value\_eur \> 0, per gestire impianti condivisi (es. Olimpico) e club con valore di mercato 0 o sconosciuto.
 
-# **4\. CRUD (max 80 parole)**
+# **4\. CRUD**
 
 | Operazione | File | OP di riferimento (sezione 1\) |
 | :---- | :---- | :---- |
@@ -189,7 +189,7 @@ club - anteprima
 * **Coerenza dei dati duplicati:**  
   Il campo `profile.club_name` duplica `clubs.name` per evitare lookup nelle operazioni di lettura più frequenti. In scrittura (OP4) aggiorniamo insieme `profile.club_id` e `profile.club_name`, ricaviamo prima `club.name` dalla collezione `clubs` usando il `club_id`; i nomi nei `transfers_history` restano storici e non si riallineano retroattivamente. 
 
-# **5\. Indici (max 100 parole per indice)**
+# **5\. Indici**
 
 | Indice | OP servite | Stage prima → dopo | docs Examined prima → dopo | keys Examined | nReturned | ms prima → dopo | File explain (Here we go/explain/) |
 | :---: | :---: | :---: | :---- | :---: | :---: | :---: | :---: |
@@ -217,17 +217,91 @@ club - anteprima
 
 # **6\. Query e aggregation**
 
-Per ogni pipeline:
+## **Query (find) – operatori diversi (file : “Here we Go\\queries\\”)**
 
-| Stage | Ruolo (1 riga) |
+**Query 1 – confronto \+ proiezione**
+
+File: query1\_comparison\_projection.js
+
+Operatori: \$gt (confronto); proiezione dei soli campi scout.
+
+Scopo: elenco giocatori con peak\_valuation\_eur \> 50.000.000.
+
+**Query 2 – logici \+ sort \+ limit**
+
+File: query2\_logical\_sort\_limit.js
+
+Operatori: \$and, \$in, \$gte; sort; limit (paginazione).
+
+Scopo: top 10 centrocampisti/attaccanti nati dal 1995 in poi per peak valuation (valutazione più alta avuta in carriera).
+
+**Query 3 – array (\$elemMatch) \+ proiezione**
+
+File: query3\_array\_elemMatch.js
+
+Operatori: \$elemMatch su transfers\_history (array); confronto \$gt sulla fee.
+
+Scopo: chi ha almeno un trasferimento a Napoli con fee \> 10M.
+
+ 
+
+## **Pipeline di aggregation (file: “Here we Go\\queries\\”)**
+
+**Pipeline A – OP2 (top peak per club)**
+
+top 5 peak valuation per club (es. Napoli 6195).	File: pipeline\_A.js
+
+| Stage | Ruolo |
 | :---- | :---- |
-|  |  |
+| \$match | Filtra i giocatori del club (Equality su profile.club\_id). |
+| \$sort | Ordina per peak\_valuation\_eur decrescente. |
+| \$limit | Taglia ai top 5 risultati. |
+| \$project | Proietta solo i campi utili alla scheda scout. |
 
-* **L'ordine degli stage influisce sulle prestazioni? (1 riga):**
+ 
+
+L**'ordine degli stage influisce sulle prestazioni?** Sì: anticipare `$match` e `$limit` prima di `$project` riduce subito i documenti elaborati e sfrutta l’indice su `profile.club_id`. 
+
+**Pipeline B – fee medie per stagione (\$unwind)**
+
+analisi trasferimenti: fee medie per stagione (da array embed)   
+File: pipeline\_B.js
+
+| Stage | Ruolo  |
+| :---- | :---- |
+| \$unwind | Espande transfers\_history in un documento per trasferimento. |
+| \$match | Tiene solo fee \> 0 (esclude prestiti/gratis). |
+| \$group | Calcola n/avg/max fee per season. |
+| \$sort | Ordina le stagioni per fee media decrescente. |
+| \$limit | Mostra le top 10 stagioni. |
+
+**L'ordine degli stage influisce sulle prestazioni?** Sì: mettere `$match` e `$limit` prima di stage costosi riduce i documenti in memoria (un pre-`$match` prima di `$unwind` eviterebbe inoltre di espandere giocatori senza trasferimenti onerosi). 
+
+ 
+
+**Pipeline C con \$lookup:** 
+
+Arricchisce il profilo dei top player (peak valuation \>= 30M) con i dati del club attuale.   File: pipeline\_C.js
+
+| Stage | Ruolo |
+| :---- | :---- |
+| \$match | Filtra i calciatori di interesse prima di eseguire la join. |
+| \$lookup | Collega ciascun giocatore al documento del club attuale (`profile.club_id` → `clubs._id`).  |
+| \$project | Estrae solo i dati anagrafici del giocatore e le info principali del club (stadio, lega).  |
+
+**L'ordine degli stage influisce sulle prestazioni?** Sì: filtrare con `$match` (e limitare i record) prima di `$lookup` evita di eseguire join inutili su tutti i documenti della collezione `players`. 
 
 # **7\. Riflessione critica e uso dell'AI (max 250 parole)**
 
-* **Parti in cui è stata usata l'AI:**  
-* **Un suggerimento rifiutato e perché:**  
-* **La decisione di cui siamo meno convinti:**
+**Parti in cui è stata usata l'AI:**
+
+Abbiamo usato l’AI su tre fronti concreti. (1) Data engineering: il raw Transfermarkt porta date tipo YYYY-MM-DD 00:00:00 e l’ETL le azzerava tutte; l’AI ha aiutato a correggere il parse, a recuperare DOB (date di nascita) mancanti (Wikipedia/Wikidata) e ad aggiungere le coordinate degli stadi. (2) MongoDB: bozze di \$jsonSchema poi completate manualmente.
+
+**Un suggerimento rifiutato e perché:**
+
+L’AI proponeva di accettare in blocco i DOB (date of birth) da Wikidata. Li abbiamo rifiutati quando i match collassavano su omonimi storici (Johannes Wolff 1900, Jan Finger 1906): un validator non corregge un’identità sbagliata. Meglio due player senza data che due date false.
+
+**La decisione di cui siamo meno convinti:**
+
+La decisione più fragile è l’embedding completo di market\_valuations e transfers\_history in players. Per OP1/OP2 evitiamo \$lookup e la scheda scout è immediata, ma il documento cresce con la carriera e il limite 16MB non è teorico. L’abbiamo tenuta perché il workload è read-heavy e per singolo player; se il dataset scala, andrebbe archiviato lo storico o spezzato in collezioni dedicate.
 

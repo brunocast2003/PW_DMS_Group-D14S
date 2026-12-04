@@ -1,4 +1,4 @@
-// Pipeline C – analisi trasferimenti: fee medie per stagione (da array embed)
+// Pipeline B – analisi trasferimenti: fee medie per stagione (da array embed)
 db.players.aggregate([
   { $unwind: "$transfers_history" },
   { $match: { "transfers_history.fee_eur": { $gt: 0 } } },
