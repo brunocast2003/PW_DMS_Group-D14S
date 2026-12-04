@@ -1,5 +1,7 @@
 // Indici Here we Go – players & clubs
 
+//PLAYERS
+
 // OP1: Ricerca rapida giocatore per nome completo
 db.players.createIndex(
   { "full_name": 1 },
@@ -8,8 +10,8 @@ db.players.createIndex(
 
 // OP2: Top player per peak valuation di un club
 db.players.createIndex(
-  { "profile.club_id": 1, "profile.peak_valuation_eur": -1 },
-  { name: "idx_club_peak_val" }
+  { "profile.club_id": 1},
+  { name: "idx_club_id" }
 );
 
 // OP6: Scouting parametri zero per ruolo, ordinati per peak valuation
@@ -43,9 +45,12 @@ db.players.createIndex(
   }
 );
 
+//CLUBS
+
+
 // OP5: Lista squadre di un campionato ordinate alfabeticamente 
 db.clubs.createIndex(
-  { "competition_id": 1, "name": 1 },
+  { "competition_id": 1},
   { name: "idx_competition_name" }
 );
 
