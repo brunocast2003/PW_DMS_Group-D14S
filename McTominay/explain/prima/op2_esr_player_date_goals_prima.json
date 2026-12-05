@@ -1,0 +1,109 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "McTominay.Player_Stats",
+    "parsedQuery": {
+      "$and": [
+        { "player_id": { "$eq": 502670 } },
+        { "goals": { "$gte": 1 } }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "1BC66111",
+    "planCacheShapeHash": "1BC66111",
+    "planCacheKey": "B15ED624",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 232,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 10,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            { "player_id": { "$eq": 502670 } },
+            { "goals": { "$gte": 1 } }
+          ]
+        },
+        "nss": "McTominay.Player_Stats",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10,
+    "executionTimeMillis": 3140,
+    "executionTimeMicros": 3140434,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 1162675,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 2746,
+      "works": 1162676,
+      "advanced": 10,
+      "needTime": 1162665,
+      "needYield": 0,
+      "saveState": 187,
+      "restoreState": 187,
+      "isEOF": 1,
+      "limitAmount": 10,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            { "player_id": { "$eq": 502670 } },
+            { "goals": { "$gte": 1 } }
+          ]
+        },
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 2185,
+        "works": 1162675,
+        "advanced": 10,
+        "needTime": 1162665,
+        "needYield": 0,
+        "saveState": 187,
+        "restoreState": 187,
+        "isEOF": 0,
+        "nss": "McTominay.Player_Stats",
+        "direction": "forward",
+        "docsExamined": 1162675,
+        "seeks": 0
+      }
+    }
+  },
+  "queryShapeHash": "AB90C40799D2A689445D590964EB82B10222B78B0B6064A2FAA8D00BCA76E217",
+  "command": {
+    "find": "Player_Stats",
+    "filter": {
+      "player_id": 502670,
+      "goals": { "$gte": 1 }
+    },
+    "skip": 0,
+    "limit": 10,
+    "maxTimeMS": 60000,
+    "$db": "McTominay"
+  },
+  "serverInfo": {
+    "host": "BCTheKingPC",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

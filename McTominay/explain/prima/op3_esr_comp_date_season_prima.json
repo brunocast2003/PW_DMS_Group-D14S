@@ -1,0 +1,92 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "McTominay.Matches",
+    "parsedQuery": {
+      "$and": [
+        { "competition_id": { "$eq": "IT1" } },
+        { "season": { "$gte": 2020 } }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "72850EAA",
+    "planCacheShapeHash": "72850EAA",
+    "planCacheKey": "A59204E8",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 273,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          { "competition_id": { "$eq": "IT1" } },
+          { "season": { "$gte": 2020 } }
+        ]
+      },
+      "nss": "McTominay.Matches",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2280,
+    "executionTimeMillis": 109,
+    "executionTimeMicros": 109279,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 88958,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          { "competition_id": { "$eq": "IT1" } },
+          { "season": { "$gte": 2020 } }
+        ]
+      },
+      "nReturned": 2280,
+      "executionTimeMillisEstimate": 64,
+      "works": 88959,
+      "advanced": 2280,
+      "needTime": 86678,
+      "needYield": 0,
+      "saveState": 6,
+      "restoreState": 6,
+      "isEOF": 1,
+      "nss": "McTominay.Matches",
+      "direction": "forward",
+      "docsExamined": 88958,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "A9CCEE4EE2D39DA769BD9EBD2C7D1074563D42EF6D5FD19D5F0E4A6526E23675",
+  "command": {
+    "find": "Matches",
+    "filter": {
+      "competition_id": "IT1",
+      "season": { "$gte": 2020 }
+    },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "McTominay"
+  },
+  "serverInfo": {
+    "host": "BCTheKingPC",
+    "port": 27017,
+    "version": "9.0.8",
+    "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
