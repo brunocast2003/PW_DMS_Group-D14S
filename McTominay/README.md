@@ -1,6 +1,6 @@
 # README — Homework 1 MongoDB
 
-Gruppo 8 – Sottogruppo *McTominay*, D14S
+Gruppo 8 (D14S) – Sottogruppo *McTominay* (Componenti: Castellano Bruno, Vincenzo Vitolo)  
 
 Questa guida permette di eseguire, in maniera ordinata e sequenziale, il flusso di operazioni per configurare e testare il database sviluppato in maniera completa, partendo dai file json delle collezioni, per poi configurarli e testarli in modo esaustivo.
 
