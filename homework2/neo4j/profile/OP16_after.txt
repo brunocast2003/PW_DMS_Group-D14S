@@ -1,0 +1,33 @@
+PROFILE
+MATCH (p:Player {full_name: 'Scott McTominay'})
+RETURN p.player_id, p.full_name, p.club_id;
+
+Index used: CREATE INDEX player_full_name IF NOT EXISTS FOR (p:Player) ON (p.full_name);
+Motivating OP: OP16 (shortest path starts with player lookup by full_name)
+
+Cypher 25
+Planner COST
+Runtime PIPELINED
+Runtime version 2026.10.2
+Batch size 128
+
++------------------+----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+---------------------+
+| Operator         | Id | Details                                                                             | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Time (ms) | Pipeline            | Indexes Used        |
++------------------+----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+---------------------+
+| +ProduceResults  |  0 | `p.player_id`, `p.full_name`, `p.club_id`                                           |              1 |    1 |       0 |              0 |                        |           |                     |                     |
+| |                +----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +---------------------+
+| +Projection      |  1 | cache[p.player_id] AS `p.player_id`, cache[p.full_name] AS `p.full_name`,           |              1 |    1 |       0 |                |                        |           |                     |                     |
+| |                |    | cache[p.club_id] AS `p.club_id`                                                     |                |      |         |                |                        |           |                     |                     |
+| |                +----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +---------------------+
+| +CacheProperties |  2 | cache[p.player_id], cache[p.club_id]                                                |              1 |    1 |       2 |                |                        |           |                     |                     |
+| |                +----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +---------------------+
+| +NodeIndexSeek   |  3 | RANGE INDEX p:Player(full_name) WHERE full_name = $autostring_0, cache[p.full_name] |              1 |    1 |       2 |            248 |                    2/3 |     0,540 | Fused in Pipeline 0 | player_full_name: 1 |
++------------------+----+-------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+---------------------+
+
+Total database accesses: 4, total allocated memory: 312
+
+Summary:
+- Access operator: NodeIndexSeek (RANGE INDEX p:Player(full_name))
+- Indexes Used: player_full_name
+- Total DB hits: 4
+- Time (NodeIndexSeek): ~0.540 ms

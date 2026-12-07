@@ -1,0 +1,33 @@
+PROFILE
+MATCH (c:Club {name: 'SSC Napoli'})
+RETURN c.club_id, c.name, c.competition_id;
+
+Index used: CREATE INDEX club_name IF NOT EXISTS FOR (c:Club) ON (c.name);
+Motivating OP: OP6
+
+Cypher 25
+Planner COST
+Runtime PIPELINED
+Runtime version 2026.10.2
+Batch size 128
+
++------------------+----+--------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------+
+| Operator         | Id | Details                                                            | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Time (ms) | Pipeline            | Indexes Used |
++------------------+----+--------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------+
+| +ProduceResults  |  0 | `c.club_id`, `c.name`, `c.competition_id`                          |              1 |    1 |       0 |              0 |                        |           |                     |              |
+| |                +----+--------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------+
+| +Projection      |  1 | cache[c.club_id] AS `c.club_id`, cache[c.name] AS `c.name`,        |              1 |    1 |       0 |                |                        |           |                     |              |
+| |                |    | cache[c.competition_id] AS `c.competition_id`                      |                |      |         |                |                        |           |                     |              |
+| |                +----+--------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------+
+| +CacheProperties |  2 | cache[c.club_id], cache[c.competition_id]                          |              1 |    1 |       2 |                |                        |           |                     |              |
+| |                +----+--------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------+
+| +NodeIndexSeek   |  3 | RANGE INDEX c:Club(name) WHERE name = $autostring_0, cache[c.name] |              1 |    1 |       2 |            248 |                    2/2 |     0,757 | Fused in Pipeline 0 | club_name: 1 |
++------------------+----+--------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------+
+
+Total database accesses: 4, total allocated memory: 312
+
+Summary:
+- Access operator: NodeIndexSeek (RANGE INDEX c:Club(name))
+- Indexes Used: club_name
+- Total DB hits: 4
+- Time (NodeIndexSeek): ~0.757 ms

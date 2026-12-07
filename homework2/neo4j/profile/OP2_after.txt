@@ -1,0 +1,32 @@
+PROFILE
+MATCH (m:Match)
+WHERE m.competition_id = 'IT1' AND m.season >= 2020
+RETURN count(m) AS matches;
+
+Index used: CREATE INDEX match_comp_season IF NOT EXISTS FOR (m:Match) ON (m.competition_id, m.season);
+Motivating OP: OP2
+
+Cypher 25
+Planner COST
+Runtime PIPELINED
+Runtime version 2026.10.2
+Batch size 128
+
++-------------------+----+------------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+----------------------+
+| Operator          | Id | Details                                                                                              | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Time (ms) | Pipeline            | Indexes Used         |
++-------------------+----+------------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+----------------------+
+| +ProduceResults   |  0 | matches                                                                                              |              1 |    1 |       0 |              0 |                    0/0 |     0,054 | In Pipeline 1       |                      |
+| |                 +----+------------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+----------------------+
+| +EagerAggregation |  1 | count(m) AS matches                                                                                  |              1 |    1 |       0 |             40 |                        |           |                     |                      |
+| |                 +----+------------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +----------------------+
+| +NodeIndexSeek    |  2 | RANGE INDEX m:Match(competition_id, season) WHERE competition_id = $autostring_0 AND season >= $auto |            187 |    0 |       1 |            376 |                    0/2 |     0,908 | Fused in Pipeline 0 | match_comp_season: 1 |
+|                   |    | int_1                                                                                                |                |      |         |                |                        |           |                     |                      |
++-------------------+----+------------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+----------------------+
+
+Total database accesses: 1, total allocated memory: 480
+
+Summary:
+- Access operator: NodeIndexSeek (RANGE INDEX m:Match(competition_id, season))
+- Indexes Used: match_comp_season
+- Total DB hits: 1
+- Time (NodeIndexSeek): ~0.908 ms

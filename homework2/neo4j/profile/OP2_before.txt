@@ -1,0 +1,34 @@
+PROFILE
+MATCH (m:Match)
+WHERE m.competition_id = 'IT1' AND m.season >= 2020
+RETURN count(m) AS matches;
+
+Motivating OP: OP2 (filter matches by competition/season before aggregating scorers)
+Note: matches.csv sample seasons for IT1 end at 2016, so this filter returns 0 rows;
+the LabelScan cost is still measured on all Match nodes.
+
+Cypher 25
+Planner COST
+Runtime PIPELINED
+Runtime version 2026.10.2
+Batch size 1024
+
++-------------------+----+-------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+-----------+---------------------+
+| Operator          | Id | Details                                                     | Estimated Rows | Rows  | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Time (ms) | Pipeline            |
++-------------------+----+-------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+-----------+---------------------+
+| +ProduceResults   |  0 | matches                                                     |              1 |     1 |       0 |              0 |                    0/0 |     0,273 | In Pipeline 1       |
+| |                 +----+-------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+-----------+---------------------+
+| +EagerAggregation |  1 | count(m) AS matches                                         |              1 |     1 |       0 |             40 |                        |           |                     |
+| |                 +----+-------------------------------------------------------------+----------------+-------+---------+----------------+                        |           |                     |
+| +Filter           |  2 | m.competition_id = $autostring_0 AND m.season >= $autoint_1 |            600 |     0 |   31900 |                |                        |           |                     |
+| |                 +----+-------------------------------------------------------------+----------------+-------+---------+----------------+                        |           |                     |
+| +NodeByLabelScan  |  3 | m:Match                                                     |          30000 | 30000 |   30001 |            376 |                  473/0 |    54,043 | Fused in Pipeline 0 |
++-------------------+----+-------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+-----------+---------------------+
+
+Total database accesses: 61901, total allocated memory: 480
+
+Summary:
+- Access operator: NodeByLabelScan (m:Match)
+- Total DB hits: 61901
+- Rows scanned: 30000
+- Time (NodeByLabelScan): ~54.043 ms
