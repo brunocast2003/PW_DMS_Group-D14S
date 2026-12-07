@@ -1,6 +1,6 @@
 // OP1 – Read: trasferimenti di un giocatore
 db.players.find(
-  { full_name: "Scott Mctominay"}
+  { full_name: "Scott Mctominay"} // non presente nel sample , usare 'Casemiro'
 );
 
 /* Risultato del comando
