@@ -1,0 +1,106 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "Soccer_Project_DMS.Player_Stats",
+    "parsedQuery": {
+      "game_id": { "$eq": 4635231 }
+    },
+    "indexFilterSet": false,
+    "queryHash": "EAA0643C",
+    "planCacheShapeHash": "EAA0643C",
+    "planCacheKey": "A3C09A54",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": { "date": -1 },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "game_id": { "$eq": 4635231 }
+        },
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 32,
+    "executionTimeMillis": 270,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 1894352,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 32,
+      "executionTimeMillisEstimate": 211,
+      "works": 1894386,
+      "advanced": 32,
+      "needTime": 1894353,
+      "needYield": 0,
+      "saveState": 9,
+      "restoreState": 9,
+      "isEOF": 1,
+      "sortPattern": { "date": -1 },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 10539,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "game_id": { "$eq": 4635231 }
+        },
+        "nReturned": 32,
+        "executionTimeMillisEstimate": 211,
+        "works": 1894353,
+        "advanced": 32,
+        "needTime": 1894320,
+        "needYield": 0,
+        "saveState": 9,
+        "restoreState": 9,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 1894352
+      }
+    }
+  },
+  "queryShapeHash": "FAE3EB61283F139090638D2BAB190E8B220367A4F06EC76CAB3B90BF491A5EB7",
+  "command": {
+    "find": "Player_Stats",
+    "filter": { "game_id": 4635231 },
+    "sort": { "date": -1 },
+    "skip": 0,
+    "limit": 0,
+    "maxTimeMS": 60000,
+    "$db": "Soccer_Project_DMS"
+  },
+  "serverInfo": {
+    "host": "MacBook-Air-di-Vincenzo.local",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}
