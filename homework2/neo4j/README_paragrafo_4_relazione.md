@@ -633,27 +633,3 @@ RETURN count(m) AS violations_match_goals;
 Tutte a 0 è **normale**: i dati arrivano da HW1 già puliti; le audit dimostrano che le regole restano soddisfatte anche se Neo4j non le impone da solo.
 
 ---
-
-## 14. Cosa annotare nella relazione Word
-
-### Vincoli definiti
-Unicità su `Player.player_id`, `Club.club_id`, `Match.game_id`.
-
-### Confronto `$jsonSchema`
-Testo in `Relazione_DMS_PW_gruppo8_D14S_sez4_v5.docx`, inclusa la frase sulle audit con **tutte le violazioni = 0** (passo 13).
-
-### Tabella indici (valori misurati)
-
-| Indice | OP | Operatore prima → dopo | db hits | ms | File PROFILE |
-|--------|----|------------------------|---------|----|--------------|
-| `match_game_id_unique` su `Match(game_id)` | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 60006 → 7 | ~27 → ~0.9 | OP1_before/after |
-| `match_comp_season` su `Match(competition_id, season)` | OP2 | NodeByLabelScan → NodeIndexSeek | 61901 → 1 | ~54 → ~0.9 | OP2_before/after |
-| `player_club_id` su `Player(club_id)` | OP3 | NodeByLabelScan → NodeIndexSeek | 100411 → 209 | ~93 → ~2 | OP3_before/after |
-| `club_competition_id` su `Club(competition_id)` | OP4 | NodeByLabelScan → NodeIndexSeek | 31726 → 145 | ~15 → ~0.6 | OP4_before/after |
-| `player_full_name` su `Player(full_name)` | OP5 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | ~88 → ~0.5 | OP5_before/after |
-| `club_name` su `Club(name)` | OP6 | NodeByLabelScan → NodeIndexSeek | 58259 → 4 | ~31 → ~0.8 | OP6_before/after |
-| `player_full_name` su `Player(full_name)` | OP16 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | ~88 → ~0.5 | OP16_before/after |
-
-Script riassuntivi dello schema finale: `schema/constraints.cypher`, `schema/indexes.cypher`.
-
----
