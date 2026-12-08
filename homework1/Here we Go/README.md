@@ -4,7 +4,7 @@ Componenti: **Carlo Longobardo**, **Alessandro Tedesco**
 Repo: [PW_DMS_Group-D14S](https://github.com/brunocast2003/PW_DMS_Group-D14S)  
 Homework MongoDB — Data Management Systems
 
-Questo README spiega **come eseguire tutto da zero, in ordine**, come richiesto dalla traccia.
+Questo README spiega **come eseguire tutto da zero, in ordine**.
 
 ---
 
@@ -66,7 +66,8 @@ Eseguire i comandi dalla cartella `Here we Go/`.
 1. Caricare nel database `herewego` le collezioni `players` e `clubs`  
    (documenti già modellati per Mongo; se usate Compass: Import JSON dai vostri file di load).
 
-2. Applicare i fix GeoJSON di preprocessing:
+2. Applicare i fix GeoJSON di preprocessing: (ovviamente non da applicare sui Sample, ma sui dati grezzi su cui abbiamo lavorato)
+   nella cartella 'import', sono presenti altri 3 fix per i dati dei calciatori.
 
 ```bash
 mongosh "mongodb://localhost:27017/herewego" import/fix_coordinate_city_birth.js
@@ -176,17 +177,7 @@ Salvare gli output (o screenshot) insieme agli explain per la discussione orale.
 
 ---
 
-## 4. Cosa mostrare all’orale
-
-- DB completo in esecuzione sul proprio PC  
-- Collezioni popolate  
-- Almeno un explain prima/dopo indice  
-- Un insert rifiutato dal validator  
-- Una query e una pipeline  
-
----
-
-## 5. Relazione
+## 4. Relazione
 
 Tutte le giustificazioni di modellazione, indici, CRUD e AI sono in:
 
