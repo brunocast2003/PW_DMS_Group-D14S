@@ -15,7 +15,9 @@ db.clubs.insertOne({
   stadium: {
     name: "Stadio Inventato",
     capacity: 20000,
-    lat: 999,
-    lon: 12.5
+    location: {
+      type: "Point",
+      coordinates: [12.5, 999] // latitudine 999 > maximum: 90
+    }
   }
 });

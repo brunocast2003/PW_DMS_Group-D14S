@@ -26,9 +26,12 @@ validator: {
         description: 'Nome ufficiale del club (obbligatorio).'
       },
       competition_id: {
-        bsonType: 'string',
-        pattern: '^[A-Z]{1,5}[0-9]$',
-        description: 'Codice campionato domestico (es. IT1, GB1, ES1).'
+        bsonType: [
+          'string',
+          'null'
+        ],
+        pattern: '^[A-Z0-9]{2,8}$',
+        description: 'Codice campionato domestico Transfermarkt (es. IT1, GB1, AR3R, UR2T) o null se non associato.'
       },
       current_coach: {
         bsonType: [
@@ -36,17 +39,11 @@ validator: {
           'null'
         ],
         minLength: 1,
-        description: 'Allenatore attuale; può essere Unknown se non noto.'
+        description: 'Allenatore attuale; può essere null o Unknown se non noto.'
       },
       market_value_eur: {
-        bsonType: [
-          'int',
-          'long',
-          'double',
-          'null'
-        ],
-        minimum: 0,
-        description: 'Valore di mercato complessivo della rosa (>= 0).'
+        bsonType: ["int", "long", "double", "null"],
+        description: "Valore di mercato complessivo della rosa (può essere 0, null o assente)."
       },
       net_transfer_record: {
         bsonType: [
@@ -69,33 +66,37 @@ validator: {
           squad_size: {
             bsonType: [
               'int',
-              'long'
+              'long',
+              'null'
             ],
             minimum: 0,
-            maximum: 80,
+            maximum: 100,
             description: 'Numero di giocatori in rosa.'
           },
           average_age: {
             bsonType: [
               'double',
-              'int'
+              'int',
+              'null'
             ],
             minimum: 0,
-            maximum: 45,
+            maximum: 50,
             description: 'Età media della rosa.'
           },
           foreigners_number: {
             bsonType: [
               'int',
-              'long'
+              'long',
+              'null'
             ],
             minimum: 0,
-            maximum: 80
+            maximum: 100
           },
           foreigners_percentage: {
             bsonType: [
               'double',
-              'int'
+              'int',
+              'null'
             ],
             minimum: 0,
             maximum: 100,
@@ -104,10 +105,11 @@ validator: {
           national_team_players: {
             bsonType: [
               'int',
-              'long'
+              'long',
+              'null'
             ],
             minimum: 0,
-            maximum: 80
+            maximum: 100
           }
         }
       },
@@ -121,17 +123,21 @@ validator: {
         additionalProperties: false,
         properties: {
           name: {
-            bsonType: 'string',
+            bsonType: [
+              'string',
+              'null'
+            ],
             minLength: 1,
-            description: 'Nome dello stadio.'
+            description: 'Nome dello stadio (può essere null se non noto).'
           },
           capacity: {
             bsonType: [
               'int',
-              'long'
+              'long',
+              'null'
             ],
             minimum: 0,
-            maximum: 120000,
+            maximum: 150000,
             description: 'Capienza stadio.'
           },
           location: {

@@ -165,9 +165,9 @@ club - anteprima
 
 **Collezione Clubs**
 
-* **Campi obbligatori** (`_id`, `name`, `competition_id`, `squad_stats`, `stadium`) e `additionalProperties: false`: prevengono club senza identità/campionato o campi inventati.  
-* **Tipi e range** (`market_value_eur` >= 0, `squad_size` 0–80, `foreigners_percentage` 0–100, `stadium.capacity` >= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.  
-* **Pattern** su `competition_id` (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega.
+* **Campi obbligatori** (`_id`, `name`, `competition_id`, `squad_stats`, `stadium`) e `additionalProperties: false`: prevengono club senza identità/campionato o campi inventati, ammettendo però valori null su campi opzionali o non censiti per i club minori.  
+* **Tipi e range** (`squad_size` 0–80, `average_age` 0–50, `foreigners_percentage` 0–100, `stadium.capacity` >= 0, lat/lon in range WGS84): evitano valori economici, di rosa o geografici impossibili.  
+* **Pattern** su `competition_id` (es. IT1, GB1): garantisce codici campionato uniformi nelle query per lega, pur consentendo null per squadre giovanili.
 
 
   **Esempio di inserimento rifiutato:** L’inserimento (\\Here we Go\\schema\\Invalid\_Insert\_Clubs.js) viene rifiutato per i vincoli sul pattern di competition\_id, sulla percentuale stranieri (\>100) e sulla latitudine dello stadio fuori range; il messaggio di errore è “**MongoServerError:** Document failed validation” (messaggio completo in “Here we Go\\schema\\error\_message\_club\_insert.txt”)
@@ -195,7 +195,7 @@ club - anteprima
 | :---: | :---: | :---: | :---- | :---: | :---: | :---: | :---: |
 | `idx_full_name (full_name:1)`  | OP1 | COLLSCAN \-\> IXSCAN-FETCH | 50150 \-\> 1 | 0 \-\> 1  | 1 \-\> 1 | 92 \-\> 0 | idx\_full\_name\_before.json idx\_full\_name\_after.json  |
 | `idx_club_id (profile.club_id:1)` | OP2 | COLLSCAN \-\> IXSCAN-FETCH | 50150 \-\> 98 | 0 \-\> 98 | 1 \-\> 1 | 69 \-\> 2 | idx\_club\_id\_before.json idx\_club\_id\_after.json  |
-| `idx_competition_name (competition_id:1)` | OP5 | COLLSCAN \-\> IXSCAN-FETCH | 796 \-\> 39 | 0 \-\> 39 | 39 \-\> 39 | 1 \-\> 0 | idx\_competition\_name\_before.json idx\_competition\_name\_after.json  |
+| `idx_competition_name (competition_id:1)` | OP5 | COLLSCAN \-\> IXSCAN-FETCH | 29126 \-\> 24 | 0 \-\> 24 | 24 \-\> 24 | 14 \-\> 0 | idx\_competition\_name\_before.json idx\_competition\_name\_after.json  |
 | `idx.position_peak_contract (profile.position:1, profile.peak_valuation_eur:-1, profile.contract_expires:1)` | OP6 | COLLSCAN-SORT \-\> IXSCAN-FETCH | 50150 \-\> 1213 | 0 \-\> 1485 | 1213 \-\> 1213 | 125 \-\> 12 | idx\_position\_peak\_contract\_before.json idx\_position\_peak\_contract\_after.json |
 | `idx.position_peak_birth (profile.sub_position:1, profile.peak_valuation_eur:-1, bio.date_of_birth:1)` | OP7 | COLLSCAN-PROJECTION-SORT \-\> IXSCAN-FETCH-PROJECTION | 50150 \-\> 2508 | 0 \-\> 2654 | 2508 \-\> 2508 | 146 \-\> 13 | idx\_position\_peak\_birth\_before.json idx\_position\_peak\_birth\_after.json |
 
@@ -203,11 +203,11 @@ club - anteprima
 
 * **Indice { full\_name: 1 } (idx\_full\_name – Players):** Serve **OP1** (ricerca dei trasferimenti e della carriera di un singolo calciatore per nominativo). L'indice elimina il COLLSCAN sull'intera collezione *Players* (50.150 documenti), riducendo a 1 i documenti esaminati e abbattendo il tempo di risposta da 92 ms a 0 ms.  
 * **Indice { "profile.club\_id": 1 } (idx\_club\_id – Players):** Serve **OP2** (estrazione della rosa di un club per individuare i giocatori con la *peak valuation* più elevata). Evita la scansione completa sui 50.150 documenti di *Players*, limitando l'accesso ai soli giocatori tesserati per la squadra cercata (es. 98 documenti esaminati) e riducendo la latenza da 69 ms a 2 ms.  
-* **Indice `{ "competition_id": 1 }` (`idx_competition_name` – Clubs):** Serve **OP5** (lista delle squadre partecipanti a un campionato). L'indice singolo filtra direttamente per codice competizione evitando il `COLLSCAN` sui 796 club, riducendo i documenti esaminati a 39 e la latenza da 1 ms a 0 ms. 
+* **Indice { "competition_id": 1 } (idx\_competition\_name – Clubs):** Serve **OP5** (lista delle squadre partecipanti a un campionato). L'indice singolo filtra direttamente per codice competizione evitando il `COLLSCAN` sui 29000 club, riducendo i documenti esaminati a 24 e la latenza da 14 ms a 0 ms. 
 
 **Indici composti – ordine dei campi (regola ESR):**
 
-* **Indice composto ESR { "profile.position": 1, "profile.peak\_valuation\_eur": \-1, "profile.contract\_expires": 1 } (idx.position\_peak\_contract – Players):** Motiva **OP6** (ricerca di giocatori di un determinato ruolo in scadenza di contratto, ordinati per valore di mercato. Segue la regola ESR: **Equality** su profile.position (restringe al singolo reparto), **Sort** su profile.peak\_valuation\_eur: \-1 (ordina per valutazione decrescente eliminando lo stage SORT in memoria), **Range** su profile.contract\_expires (filtra le scadenze entro la data limite), portando i documenti esaminati da 50.150 a 1.213 e il tempo da 125 ms a 12 ms.  
+* **Indice composto ESR { "profile.position": 1, "profile.peak\_valuation\_eur": \-1, "profile.contract\_expires": 1 } (idx.position\_peak\_contract – Players):** Motiva **OP6** (ricerca di giocatori di un determinato ruolo in scadenza di contratto, ordinati per valore di mercato). Segue la regola ESR: **Equality** su profile.position (restringe al singolo reparto), **Sort** su profile.peak\_valuation\_eur: \-1 (ordina per valutazione decrescente eliminando lo stage SORT in memoria), **Range** su profile.contract\_expires (filtra le scadenze entro la data limite), portando i documenti esaminati da 50.150 a 1.213 e il tempo da 125 ms a 12 ms.  
 * **Indice composto ESR { "profile.sub\_position": 1, "profile.peak\_valuation\_eur": \-1, "bio.date\_of\_birth": 1 } (idx.position\_peak\_birth – Players):** Motiva **OP7** (scouting di giovani giocatori di un ruolo specifico nati dopo una certa data, ordinati per valutazione massima). Applica rigorosamente la regola ESR: **Equality** su profile.sub\_position (isola il ruolo specifico), **Sort** su profile.peak\_valuation\_eur: \-1 (restituisce i profili già ordinati evitando il SORT in memoria) e **Range** su bio.date\_of\_birth (applica il filtro anagrafico), riducendo i documenti esaminati da 50.150 a 2.508 e la latenza da 146 ms a 13 ms.
 
 **Indice scartato (e perché):**
