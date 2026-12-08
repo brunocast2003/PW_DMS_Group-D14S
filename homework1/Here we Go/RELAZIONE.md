@@ -290,11 +290,11 @@ Arricchisce il profilo dei top player (peak valuation \>= 30M) con i dati del cl
   **L'ordine degli stage influisce sulle prestazioni?** Sì: filtrare con `$match` (e limitare i record) prima di `$lookup` evita di eseguire join inutili su tutti i documenti della collezione `players`. 
 
 
-# **7\. Riflessione critica e uso dell'AI (max 250 parole)**
+# **7\. Riflessione critica e uso dell'AI**
 
 **Parti in cui è stata usata l'AI:**
 
-Abbiamo usato l’AI su tre fronti concreti. (1) Data engineering: il raw Transfermarkt porta date tipo YYYY-MM-DD 00:00:00 e l’ETL le azzerava tutte; l’AI ha aiutato a correggere il parse, a recuperare DOB (date di nascita) mancanti (Wikipedia/Wikidata) e ad aggiungere le coordinate degli stadi. (2) MongoDB: bozze di \$jsonSchema poi completate manualmente.
+Abbiamo usato l’AI su due fronti concreti. (1) Data engineering: il raw Transfermarkt porta date tipo YYYY-MM-DD 00:00:00 e l’ETL le azzerava tutte; l’AI ha aiutato a correggere il parse, a recuperare DOB (date di nascita) mancanti (Wikipedia/Wikidata) e ad aggiungere le coordinate degli stadi. (2) MongoDB: bozze di \$jsonSchema poi completate manualmente.
 
 **Un suggerimento rifiutato e perché:**
 
