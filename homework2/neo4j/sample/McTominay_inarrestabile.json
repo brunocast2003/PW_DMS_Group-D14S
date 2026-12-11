@@ -1,0 +1,44 @@
+// players
+{
+  "_id": 315969,
+  "full_name": "Scott McTominay",
+  "profile": {
+    "position": "Midfield",
+    "club_id": 6195,
+    "club_name": "SSC Napoli",
+    "peak_valuation_eur": 50000000
+  },
+  "market_valuations": [
+    { "date": "2026-05-29", "value_eur": 40000000, "club_id": 6195 }
+  ],
+  "transfers_history": [
+    {
+      "date": "2024-08-30", "season": "24/25",
+      "from_club_id": 985, "from_club_name": "Man Utd",
+      "to_club_id": 6195, "to_club_name": "Napoli",
+      "fee_eur": 30500000
+    }
+  ]
+}
+
+// clubs
+{
+  "_id": 6195,
+  "name": "SSC Napoli",
+  "competition_id": "IT1",
+  "current_coach": "Massimiliano Allegri",
+  "stadium": { "name": "Diego Armando Maradona", "capacity": 54726 }
+}
+
+// matches
+{
+  "game_id": 4374019,
+  "season": 2024,
+  "stadium": "Giuseppe Meazza",
+  "home_club": { "club_id": 46, "name": "Inter Milan", "goals": 1, "manager_name": "Simone Inzaghi", "formation": "3-5-2 flat" },
+  "away_club": { "club_id": 6195, "name": "SSC Napoli", "goals": 1, "manager_name": "Antonio Conte", "formation": "4-3-3 Attacking" },
+  "events": [
+    { "game_event_id": "cfc9784d09ac19ceef5002ebf9adf83c", "minute": 23, "type": "Goals", "club_id": 6195, "player_id": 315969 }
+  ]
+}
+
