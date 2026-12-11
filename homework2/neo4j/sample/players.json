@@ -1,0 +1,21 @@
+{
+  "_id": 315969,
+  "full_name": "Scott McTominay",
+  "profile": {
+    "position": "Midfield",
+    "club_id": 6195,
+    "club_name": "SSC Napoli",
+    "peak_valuation_eur": 50000000
+  },
+  "market_valuations": [
+    { "date": "2026-05-29", "value_eur": 40000000, "club_id": 6195 }
+  ],
+  "transfers_history": [
+    {
+      "date": "2024-08-30", "season": "24/25",
+      "from_club_id": 985, "from_club_name": "Man Utd",
+      "to_club_id": 6195, "to_club_name": "Napoli",
+      "fee_eur": 30500000
+    }
+  ]
+}

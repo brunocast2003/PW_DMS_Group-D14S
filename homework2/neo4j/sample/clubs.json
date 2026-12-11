@@ -1,0 +1,7 @@
+{
+  "_id": 6195,
+  "name": "SSC Napoli",
+  "competition_id": "IT1",
+  "current_coach": "Massimiliano Allegri",
+  "stadium": { "name": "Diego Armando Maradona", "capacity": 54726 }
+}

@@ -1,0 +1,10 @@
+{
+  "game_id": 4374019,
+  "season": 2024,
+  "stadium": "Giuseppe Meazza",
+  "home_club": { "club_id": 46, "name": "Inter Milan", "goals": 1, "manager_name": "Simone Inzaghi", "formation": "3-5-2 flat" },
+  "away_club": { "club_id": 6195, "name": "SSC Napoli", "goals": 1, "manager_name": "Antonio Conte", "formation": "4-3-3 Attacking" },
+  "events": [
+    { "game_event_id": "cfc9784d09ac19ceef5002ebf9adf83c", "minute": 23, "type": "Goals", "club_id": 6195, "player_id": 315969 }
+  ]
+}

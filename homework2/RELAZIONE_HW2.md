@@ -1,79 +1,164 @@
-# Relazione HW2 – [nome gruppo]
+# **Relazione HW2 – Gruppo D14S**
 
-Componenti: [nome cognome, matricola]
+Componenti: \[Vincenzo Vitolo, IE22700311\] \[Bruno Castellano, IE22700269\] \[Carlo Longobardo, IE22700270\] \[Alessandro Tedesco, IE22700147\]
 
-## 1. Workload esteso
+## 1\. Workload esteso
 
 | ID | Operazione | Tipo (R/W) | Frequenza stimata | Campi di filtro/ordinamento | Motivazione della stima (1 riga) |
-|----|------------|------------|-------------------|-----------------------------|----------------------------------|
-| OP1 | | | | | |
+| :---- | :---- | ----- | ----- | :---- | :---- |
+| OP1 | Registrazione o rettifica VAR di un evento di una partita in corso o recente | W | Bassa | Filtro:game\_id | Gli interventi VAR sono episodi relativamente rari e legati a circostanze particolari, richiedendo poche modifiche nell'arco dell'anno calcistico. |
+| OP2 | Classifica marcatori di una stagione  | R | Bassa | Filtro:competition\_idRaggruppamento:player\_idOrdinamento:COUNT(goal) DESC  | Rispetto alle prestazioni generali o allo storico, è un dato meno rilevante per un match analyst e fortemente vincolato alla singola stagione. |
+| OP3 | Trovare il giocatore con la valutazione attuale più alta di una squadra | R | Media | Filtro: profile.club\_idSort: ultimo valore di market\_valuations.market\_value\_eur DESC | Il giocatore più importante della squadra coincide spesso con quello dal valore di mercato attuale più alto, è utile conoscerlo perchè influenza anche il flusso in entrata ed in uscita dalla rosa, un’operazione eseguita più volta a settimana |
+| OP4 | Confrontare la densità di squadre in territori diversi | R | Bassa | Filtro: competition\_id, stadium.location | Operazione analitica/geografica usata di rado poiché serve per studi territoriali o scouting di area, non per il lavoro quotidiano su singoli giocatori; stimata bassa (poche volte al mese o a stagione). |
+| OP5 | Trovare i compagni che hanno giocato più partite insieme nello stesso club | R | Media | Filtro: Player.player\_id (o full\_name), PLAYED\_IN.club\_idOrdinamento: Partite\_Insieme DESC | Info su scouting e analisi affinità vengono consultate abbastanza frequentemente da analisti e tifosi |
+| OP6 | Top marcatori nello stadio di casa di un club | R | Media | Filtro: Club.club\_id (o name), PLAYED\_IN.goals \> 0Ordinamento: Gol\_Totali DESC | È una statistica consultata dai tifosi e dai club prima delle gare casalinghe per i record dello stadio. Frequente, ma non in maniera eccessiva |
+| OP7 | Calcolare lo shortest path tra due calciatori tramite i club in cui hanno giocato | R | Bassa | Filtro: Player.full\_name (o player\_id) di partenza/arrivo, Club.club\_id NOT IN \[123, 515\] | È una ricerca dei gradi di separazione tra carriere di calciatori. Abbastanza utilizzata dagli utenti per esplorare legami storici tra calciatori |
 
-## 2. Modellazione a grafo (max 120 parole per elemento)
+ 
 
-Diagramma: [file]
+## 
 
-<!-- Ripetere la scheda seguente per ogni elemento del dominio. -->
+## 2\. Modellazione a grafo
 
-Elemento del dominio 1 (es. Prodotto – Categoria):
+#### Diagramma: /homework2/neo4j/schema/schema\_grafo\_D14S.png
 
-Scelta (nodo / relazione / proprietà / label):
+| Elemento del dominio 1: \`Calciatore\` – \`Player\` Scelta: Nodo \`:Player\` (vincolo \`player\_id\_unique\`), con proprietà anagrafiche e di carriera (es. \`full\_name\`, ruolo, valutazione). Alternativa scartata: Ripetere i dati del calciatore dentro ogni partita o trasferimento, scartata per evitare ridondanza e facilitare cammini diretti tra carriere ed eventi. Operazioni che motivano la scelta: Motiva \`OP2\` (marcatori), \`OP3\` (massima valutazione nel club), \`OP5\` (compagni con più partite insieme) e \`OP7\` (\`shortestPath\` tra calciatori). Rischio al crescere dei dati (supernodi): Grado massimo 1.477 archi (media 48,7) su calciatori longevi; nei traversal multi-hop filtrare per \`player\_id\`/\`full\_name\` e limitare i salti. |
+| :---- |
 
-Alternativa scartata:
+| Elemento del dominio 2: \`Società calcistica\` – \`Club\` Scelta:  Nodo \`:Club\` (vincolo \`club\_id\_unique\`) con proprietà del club (es. \`name\`, \`competition\_id\`). Alternativa scartata: Mantenere il club solo come attributo testuale o sotto-documento annidato, scartata perché impedirebbe collegamenti diretti con stadi, partite, giocatori e trasferimenti. Operazioni che motivano la scelta: Motiva \`OP3\` (valutazione per club), \`OP4\` (densità squadre), \`OP5\` (stesso club per compagni), \`OP6\` (stadio di casa) e \`OP7\` (\`club\_id NOT IN \[123, 515\]\`). Rischio al crescere dei dati (supernodi): Supernodo principale del grafo (max 23.507 archi, media 46,7); cammini non filtrati su \`:Club\` moltiplicano i rami esplorati e richiedono filtri mirati. |
+| :---- |
 
-Operazioni che motivano la scelta:
+| Elemento del dominio 3: \`Partita\` – \`Match\` Scelta: Nodo \`:Match\` (vincolo \`match\_id\_unique\`) con proprietà di gara (\`competition\_id\`, \`season\`, \`date\`, gol/spettatori) e archi \`\[:HOME\_TEAM\]\`, \`\[:AWAY\_TEAM\]\` verso \`:Club\` e \`\[:PLAYED\_AT\]\` verso \`:Stadium\`. Alternativa scartata: Modellare la gara come arco diretto \`(:Club)-\[:PLAYED\]-\>(:Club)\`, scartata perché non permetterebbe di legare facilmente eventi individuali, statistiche per atleta e impianto. Operazioni che motivano la scelta: Motiva \`OP1\` (rettifica VAR su \`game\_id\`), \`OP2\` (stagione/competizione), \`OP5\` (partite condivise) e \`OP6\` (gol nello stadio di casa). Rischio al crescere dei dati (supernodi): Grado massimo 85 archi (media 38,6); rischio supernodo contenuto per singola gara, gestibile filtrando per \`game\_id\`, \`competition\_id\` o \`season\`. |
+| :---- |
 
-Rischio al crescere dei dati (supernodi):
+ 
 
--------------------------------------------
+| Elemento del dominio 4: \`Stadio\` – \`Stadium\` Scelta: Nodo \`:Stadium\` (vincolo \`stadium\_name\_unique\`) con proprietà dell'impianto (inclusa \`location\`), collegato tramite \`(:Club)-\[:HAS\_STADIUM\]-\>(:Stadium)\` e \`(:Match)-\[:PLAYED\_AT\]-\>(:Stadium)\`. Alternativa scartata: Lasciare \`stadium\` embedded dentro \`:Club\` o come stringa su \`:Match\`, scartata per evitare duplicazioni su impianti condivisi e rendere dirette le query territoriali e sugli stadi. Operazioni che motivano la scelta: Motiva \`OP4\` (densità squadre per \`competition\_id\` e \`stadium.location\`) e \`OP6\` (top marcatori nello stadio di casa attraversando \`Club\`, \`Stadium\`, \`Match\` e \`Player\`). Rischio al crescere dei dati (supernodi): Grado massimo 720 archi (media 23,7) su impianti molto usati; filtrare sempre per \`stadium.location\` o \`club\_id\`. |
+| :---- |
 
-Corrispondenza tra i modelli:
+
+| Elemento del dominio 5: \` Prestazioni ed eventi di gara\`  – \` PLAYED\_IN\`  ed \` EVENT\_IN\`  Scelta: Relazioni dirette \`(:Player)-\[:PLAYED\_IN\]-\>(:Match)\` (statistiche/presenza, es. \`goals\`) e \`(:Player)-\[:EVENT\_IN\]-\>(:Match)\` (eventi di gara). Alternativa scartata: Creare nodi intermedi \`:Appearance\` o \`:Event\`, scartata per non appesantire il grafo con milioni di nodi aggiuntivi e non raddoppiare i salti nelle query. Operazioni che motivano la scelta: Motiva \`OP1\` (eventi/VAR), \`OP2\` (gol per stagione), \`OP5\` (compagni sulla stessa partita) e \`OP6\` (marcatori con \`goals \> 0\`). Rischio al crescere dei dati (supernodi): Relazioni ad alta cardinalità (\`1.894.351\` \`PLAYED\_IN\`, \`1.274.470\` \`EVENT\_IN\`, con coppie multiple in date/eventi distinti); filtrare per \`player\_id\`, \`game\_id\` o soglie numeriche. |
+| :---- |
+
+ 
+
+| Elemento del dominio 6: \` Carriera, trasferimenti e valutazioni\`  – \` PLAYS\_FOR, TRANSFERRED\_TO, VALUED\_AT\`  Scelta: Relazioni dirette uscenti da \`:Player\` verso \`:Club\`: \`\[:PLAYS\_FOR\]\`, \`\[:TRANSFERRED\_TO\]\` e \`\[:VALUED\_AT\]\`. Alternativa scartata: Mantenere \`transfers\_history\` e \`market\_valuations\` come array su \`:Player\`, scartata perché ostacolerebbe l'attraversamento tra calciatori e club e il calcolo di cammini minimi. Operazioni che motivano la scelta: Motiva \`OP3\` (valutazione nel club) e \`OP7\` (\`shortestPath\` tra calciatori tramite i club attraversati). Rischio al crescere dei dati (supernodi): \`:Club\` e \`:Player\` concentrano molti archi (\`TRANSFERRED\_TO\` e \`VALUED\_AT\` includono più record storici per coppia); filtrare su \`club\_id\` e \`player\_id\`. |
+| :---- |
+
+**Corrispondenza tra i modelli:**
 
 | Elemento MongoDB | Elemento Neo4j | Cosa cambia |
-|------------------|----------------|-------------|
-| | | |
+| :---- | :---- | :---- |
+| Collezione \`Matches\` (\`game\_id\`, \`competition\_id\`, \`season\`, \`date\`) |  Nodo \`:Match\` \+ relazioni \`\[:HOME\_TEAM\]\`, \`\[:AWAY\_TEAM\]\`, \`\[:PLAYED\_AT\]\` |  Le squadre e l'impianto diventano nodi collegati tramite relazioni tipizzate anziché campi/sotto-documenti locali.  |
+| Sotto-documenti \`Matches.home\_club\` / \`away\_club\`  | Relazioni \`(:Match)-\[:HOME\_TEAM\]-\>(:Club)\` e \`(:Match)-\[:AWAY\_TEAM\]-\>(:Club)\` | Si elimina la ripetizione dei dati del club per partita puntando direttamente al nodo \`:Club\`. |
+| Array \`Matches.events\` | Relazione \`(:Player)-\[:EVENT\_IN\]-\>(:Match)\` | Gli eventi non restano annidati dentro il documento partita ma diventano archi navigabili dal giocatore alla gara. |
+| Collezione \`Player\_Stats\` | Relazione \`(:Player)-\[:PLAYED\_IN\]-\>(:Match)\` | La collezione ponte N:M diventa una relazione diretta tra giocatore e partita con le metriche della prestazione. |
+| Collezione \`players\` | Nodo \`:Player\` \+ relazioni \`\[:PLAYS\_FOR\]\`, \`\[:TRANSFERRED\_TO\]\`, \`\[:VALUED\_AT\]\` | I riferimenti al club e gli array storici si trasformano in archi tra \`:Player\` e \`:Club\`. |
+| Array \`players.transfers\_history\` | Relazione \`(:Player)-\[:TRANSFERRED\_TO\]-\>(:Club)\` | Consente di percorrere i passaggi tra club e calcolare cammini/shortest path senza srotolare array. |
+| Array \`players.market\_valuations\` | Relazione \`(:Player)-\[:VALUED\_AT\]-\>(:Club)\` | Permette di collegare le valutazioni ai club e filtrarle per società e periodo. |
+| Collezione \`clubs\` e sotto-documento \`stadium\` | Nodi \`:Club\` e \`:Stadium\` \+ relazione \`\[:HAS\_STADIUM\]\` | Lo stadio viene estratto in un nodo dedicato per evitare duplicazioni e supportare query geografiche/sullo stadio. |
 
-## 3. Import (max 100 parole)
+ 
+
+## 3\. Import
 
 | Nodo/relazione | Numero di nodi/relazioni |
-|----------------|--------------------------|
-| | |
+| :---- | :---- |
+| Match (n) | 89346 |
+| Player (n) | 88959 |
+| Club (n) | 29128 |
+| Stadium (n) | 3825 |
+| PLAYS\_FOR (r) | 50150 |
+| TRANSFERRED\_TO (r) | 475243 |
+| VALUED\_AT (r) | 656301 |
+| HAS\_STADIUM (r) | 2074 |
+| HOME\_TEAM (r) | 87762 |
+| AWAY\_TEAM (r) | 87986 |
+| PLAYED\_AT (r) | 88716 |
+| EVENT\_IN (r) | 1274469 |
+| PLAYED\_IN (r) | 1894352 |
 
-Eventuali trasformazioni e dati persi o duplicati:
+**Trasformazioni**: Le 4 collezioni iniziali MongoDB, trasferite in neo4j sono risultate in 4 nodi e 9 relazioni, con i nodi che derivano da: Matches, Players e Clubs e dalla proprietà di Clubs (clubs.stadium). La scelta di rendere club.stadiums un nodo a se stante è scaturita dalla possibilità di creare query aggregate e ramificate. Le relazioni derivano invece dalle proprietà di Player (profile.club\_id, transfer\_history, market\_valuations), Clubs (stadium), Matches (home\_club, away\_club, stadium, events) e dall’intera collezione Player\_Stats, che abbiamo scelto di rendere una relazione che associa le statistiche di ogni giocatore ad ogni match giocato
 
-## 4. Vincoli e indici
+**Dati persi o duplicati**: Nessuno
 
-Vincoli definiti:
+## 4\. Vincoli e indici
 
-Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa:
+**Vincoli definiti**: unicità su Player.player\_id, Club.club\_id e Match.game\_id (equivalente all’unicità di \_id / game\_id in MongoDB). I vincoli UNIQUE in Neo4j creano anche l’indice di supporto usato da NodeUniqueIndexSeek.
+
+Cosa garantiva \$jsonSchema e ora non è più garantito, **e come lo si compensa**: in MongoDB il \$jsonSchema imponeva required e additionalProperties, tipi/pattern sulle date, enum (position, foot, lineup\_type), range (height, capacity, fee\_eur, lat/lon, minuti/cartellini) e coerenza di sotto-documenti (bio, profile, stadium, events). 
+
+In Neo4j i vincoli creati garantiscono l’identità dei nodi (unicità degli id) e non la forma del documento, richiedendo campi, enum, range e pattern. Compenso: controlli in fase di import/ETL e query di audit (neo4j/schema/audit\_checks.cypher). Eseguite su dms: violazioni full\_name, position enum, height range, foot enum, nome club, coerenza Player.club\_id↔PLAYS\_FOR, gol Match \< 0 \= tutte 0\. Il dataset importato rispetta ancora queste regole HW1; Neo4j non le garantisce automaticamente, quindi le verifichiamo con query di controllo.
 
 | Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
-|--------|-----------------|------------------------------|----------------------|-----------------|--------------|
-| | | | | | |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| match\_game\_id\_unique su Match(game\_id) | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 60006 → 7 | \~27 → \~0.9 | profile/OP1\_before.txt, OP1\_after.txt |
+| match\_comp\_season su Match(competition\_id, season) | OP2 | NodeByLabelScan → NodeIndexSeek | 61901 → 1 | \~54 → \~0.9 | profile/OP2\_before.txt, OP2\_after.txt |
+| player\_club\_id su Player(club\_id) | OP3 | NodeByLabelScan → NodeIndexSeek | 100411 → 209 | \~93 → \~2 | profile/OP3\_before.txt, OP3\_after.txt |
+| club\_competition\_id su Club(competition\_id) | OP4 | NodeByLabelScan → NodeIndexSeek | 31726 → 145 | \~15 → \~0.6 | profile/OP4\_before.txt, OP4\_after.txt |
+| player\_full\_name su Player(full\_name) | OP5 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | \~88 → \~0.5 | profile/OP5\_before.txt, OP5\_after.txt |
+| club\_name su Club(name) | OP6 | NodeByLabelScan → NodeIndexSeek | 58259 → 4 | \~31 → \~0.8 | profile/OP6\_before.txt, OP6\_after.txt |
+| player\_full\_name su Player(full\_name) | OP7 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | \~88 → \~0.5 | profile/OP7\_before.txt, OP7\_after.txt |
 
-## 5. Query in Cypher
+ 
 
-| OP | File MongoDB | File Cypher | Più semplice da scrivere e perché (1 riga) |
-|----|--------------|-------------|--------------------------------------------|
-| | | | |
+## 5\. Query in Cypher
 
-## 6. Analisi comparativa (max 600 parole)
+I file delle operazioni si trovano nella cartella : “\\homework2”
+
+| OP | File MongoDB  (\\mongodb ) | File Cypher (\\neo4j\\queries ) | Più semplice da scrivere e perché  |
+| :---- | :---- | :---- | :---- |
+|  OP3 |  OP3\_pipeline\_A .js |  OP3\_top\_peak\_club .cql | **MongoDB**, perché il dato è già denormalizzato nel documento players e basta filtrare un campo  piatto senza attraversare relazioni.  |
+| OP6 | op6\_top\_scorers\_stadium.js | op6\_top\_scorers\_stadium.cql  | **Cypher**,  perché esprime i 3 salti (Club → Stadium ← Match ← Player) in un unico pattern lineare invece di concatenare più \$lookup e \$unwind.  |
+| OP7 | op7\_shortest\_path.js  | op7\_shortest\_path.cql  | **Cypher**, perché shortestPath è nativo e restituisce direttamente nodi e archi del cammino minimo, mentre \$graphLookup in MongoDB non ricostruisce facilmente il percorso completo.  |
+
+ 
+
+## 6\. Analisi comparativa
 
 ### Somiglianze
 
+* Sia in MongoDB che in Neo4j è possibile creare indici per ottimizzare le query e testare l’output, per poi confrontarlo prima e dopo l’inserimento degli indici  
+* entrambi sono schema-less, il che garantisce una gestione ottimale degli attributi opzionali che appaiono con il valore “null”
+
 ### Differenze
+
+* in neo4j non è possibile impostare vincoli di range \[da-a\], come era possibile fare per i jsonSchema su mongodb  
+* le nuove operazioni in neo4j (che sfruttano lo shortest path, cammini tra entità) permettono ad ogni nodo di mantenere puntatori fisici agli archi adiacenti, rendendo il costo della query proporzionale solo al sottografo locale esaminato. In mongodb le stesse operazioni sarebbero molto più computazionalmente dispendiose, richiedendo \$lookup massicci su un’enorme quantità di dati  
+* le relazioni 1-N che su mongodb apparivano come array di record (sotto documenti), in neo4j appaiono come semplici relazioni. Ad esempio gli eventi e i club home e away dei match  
+* player\_stats in mongodb è una collezione che lega le statistiche di un calciatore ad una partita. In neo4j è una semplice relazione tra la partita e il calciatore  
+* il nodo “stadium” in neo4j con le relazioni che lo legano a Club e a Player, in mongodb appare come un array annidato di informazioni
 
 ### Esempi
 
+Consultare la cartella homework2/sample in cui sono presenti il file JSON di mongodb e il grafo neo4j di riferimento.
+
+* Il record mongodb dimostra che recuperare profilo, storico valutazioni e trasferimenti di McTominay richiede una singola lettura documentale su players, mentre su Neo4j richiede di attraversare più archi uscenti  
+* Il grafo neo4j permette di scoprire che McTominay ha collegato Manchester United e Napoli (shortest path), oppure quanti gol ha segnato a San Siro contro l'Inter. Questo sfrutta puntatori fisici diretti tra nodi senza duplicazioni, mentre su MongoDB richiederebbe \$lookup multipli e scansioni sugli array events di decine di migliaia di partite
+
 ### Vantaggi e limiti
+
+* neo4j preferibile su operazioni che coinvolgono più dati da più nodi diversi, che in mongodb si tradurrebbe in \$lookup tra tante collezioni. Questo per diminuire il carico computazionale e la velocità di esecuzione. Ad esempio per le nuove OP5,OP6,OP7 definite nel workload  
+* mongoDB preferibile per pura visualizzazione dei dati. L’interfaccia tabellare o a griglia è più pulita rispetto a quella basata su grafi. Ad esempio per visualizzare un tabellino gara completo con i rispettivi eventi
 
 ### Prestazioni delle query
 
+* 
+
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
-## 7. Riflessione critica e uso dell'AI (max 250 parole)
+Durante il passaggio dai documenti ai grafi in Neo4j, si è voluto inizialmente optare per importare le market\_valutations come array per singolo nodo Player, per ottimizzare le query relative al calciomercato. Tuttavia, una volta importati i dati, questa idea è stata smentita poiché, a causa dell’embedding nei nodi Player, la complessità nella risoluzione di query è esplosa. Ciò ha portato alla modellazione di market\_valuations come archi tra Player e Club.
 
-Parti in cui è stata usata l'AI:
+## 7\. Riflessione critica e uso dell'AI
 
-Un suggerimento rifiutato e perché:
+### Parti in cui è stata usata l'AI
 
-Cosa cambieremmo nel modello MongoDB dell'homework 1:
+L’AI è stata utilizzata per coordinare la scrittura delle query di import dei dati, definendo correzioni e stilando varie alternative di implementazione. È stata utile per il setting dei file apoc durante la fase di import e per la scrittura di una parte delle query in Cypher, oltre che per il coordinamento della scrittura delle alternative scartate nella modellazione a grafo
+
+### Un suggerimento rifiutato e perché
+
+Il nodo “Stadium” da noi creato e configurato è stato invece proposto dalla AI come semplice proprietà annidata dei “Club”. Questo avrebbe garantito una lettura meno ramificata e più diretta delle proprietà degli stadi appartenuti ai Club e in cui hanno giocato i vari calciatori, ma il nostro metodo di implementazione garantisce una maggiore capacità di esplorare cammini multi-hop e sfruttare direttamente l'attraversamento degli archi, anziché ricorrere a filtri e confronti su stringhe ripetute
+
+### Cosa cambieremmo nel modello MongoDB dell'homework 1
+
+Non sussiste alcun motivo per modificare il modello mongoDB rispetto al homework 1, se non di adattarlo nel passaggio da document-based a graph-based come già esplicato nella relazione
