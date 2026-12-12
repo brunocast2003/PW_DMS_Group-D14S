@@ -185,7 +185,10 @@ I file delle operazioni si trovano nella cartella : “\\homework2”
 
 ### Prestazioni delle query
 
-* 
+* Sulle interrogazioni lineari (es. OP2), la sintassi dichiarativa di Cypher e l’Aggregation Pipeline di MongoDB presentano un uguale livello di complessità. Viceversa, nelle operazioni relazionali complesse (OP5–OP7), il pattern matching nativo di Cypher riduce la complessità del codice rispetto alle catene di $lookup, $unwind e $graphLookup necessarie sul modello documentale.  
+* Neo4j beneficia dell’Index-Free Adjacency: individuato il nodo radice tramite indice, la latenza dipende unicamente dal grado locale del sottografo attraversato, evitando i costosi join imposti da MongoDB su collezioni grandi come player_stats.  
+* MongoDB ottimizza le operazioni di I/O nella lettura di singoli documenti annidati, ma richiede maggiore spazio di archiviazione per i dati denormalizzati e allocazioni di memoria più elevate durante le aggregazioni su array. Neo4j elimina tali ridondanze mantenendo i puntatori diretti nella cache, pur richiedendo il filtraggio dei supernodi per contenere il consumo di CPU dovuto all’espansione multipla dei cammini.  
+
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 

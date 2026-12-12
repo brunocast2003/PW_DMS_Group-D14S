@@ -14,7 +14,7 @@ questo permette di aumentare la potenza di calcolo delle query
 2. eseguire le query in /import/collections_import.cql  
 
 ## test query di workload
-- eseguire tutte le queries presenti in /queries per testare ed interrogare a dovere il DB neo4j. OP1 è l'unica operazione di scrittura, mentre OP2-OP7 sono di lettura.
+- eseguire tutte le queries presenti in /queries per testare ed interrogare a dovere il DB neo4j. OP1 è l'unica operazione di scrittura, mentre OP2-OP7 sono di lettura  
 
 ## consultazione prestazioni
 - consultare i log presenti in /profile dove sono raccolti gli output del comando PROFILE eseguiti prima e dopo l'introduzione degli indici secondari per confrontare db hits, rows e tempi di risposta  

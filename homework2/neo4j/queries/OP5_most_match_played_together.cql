@@ -1,4 +1,4 @@
-// OP5 in Cypher, giocatori che hanno giocato più partite insieme
+// OP5 in Cypher, giocatori del milan che hanno giocato più partite insieme
 
 MATCH (p1:Player)-[r1:PLAYED_IN]->(m:Match)<-[r2:PLAYED_IN]-(p2:Player)
 WHERE r1.club_id = 5
