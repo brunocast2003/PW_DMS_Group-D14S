@@ -108,15 +108,15 @@ I vincoli UNIQUE (già in `constraints.cql`) forniscono gli indici di supporto p
 
 Gli **indici secondari RANGE** (`neo4j/schema/indexes_secondary.cql`) non sono vincoli aggiuntivi: non impongono unicità. Ottimizzano i filtri su proprietà diverse dagli id (`competition_id`+`season`, `full_name`, `PLAYED_IN.club_id`). OP4 (geo `point.distance`) non ha un RANGE equality analogo: before = after.
 
-| Indice / vincolo | OP | Operatore prima → dopo | db hits prima → dopo | File PROFILE |
-| :---- | :---- | :---- | :---- | :---- |
-| match\_id\_unique su Match(game\_id) | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 177924 → 7 | OP1\_before/after.txt |
-| match\_comp\_season su Match(competition\_id, season) | OP2 | NodeByLabelScan → NodeIndexSeek | 209520 → 26411 | OP2\_before/after.txt |
-| club\_id\_unique su Club(club\_id) | OP3 | NodeByLabelScan → NodeUniqueIndexSeek | 58772 → 508 | OP3\_before/after.txt |
-| — (geo `point.distance`) | OP4 | RelTypeScan+Filter → uguale | 31347 → 31347 | OP4\_before/after.txt |
-| played\_in\_club\_id su PLAYED\_IN(club\_id) | OP5 | Expand+Filter → DirectedRelationshipIndexSeek | 7775794 → 615498 | OP5\_before/after.txt |
-| club\_id\_unique su Club(club\_id) | OP6 | RelTypeScan → NodeUniqueIndexSeek | 28516 → 22306 | OP6\_before/after.txt |
-| player\_full\_name su Player(full\_name) | OP7 | NodeByLabelScan → MultiNodeIndexSeek | 279044 → 54 | OP7\_before/after.txt |
+| Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| match\_id\_unique su Match(game\_id) | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 177924 → 7 | 238,6 → 1,5 | OP1\_before/after.txt |
+| match\_comp\_season su Match(competition\_id, season) | OP2 | NodeByLabelScan → NodeIndexSeek | 209520 → 26411 | 128,2 → 11,2 | OP2\_before/after.txt |
+| club\_id\_unique su Club(club\_id) | OP3 | NodeByLabelScan → NodeUniqueIndexSeek | 58772 → 508 | 29,3 → 1,0 | OP3\_before/after.txt |
+| — (geo `point.distance`) | OP4 | RelTypeScan+Filter → uguale | 31347 → 31347 | 36,3 → 36,3 | OP4\_before/after.txt |
+| played\_in\_club\_id su PLAYED\_IN(club\_id) | OP5 | Expand+Filter → DirectedRelationshipIndexSeek | 7775794 → 615498 | 2454,9 → 296,8 | OP5\_before/after.txt |
+| club\_id\_unique su Club(club\_id) | OP6 | RelTypeScan → NodeUniqueIndexSeek | 28516 → 22306 | 59,1 → 12,0 | OP6\_before/after.txt |
+| player\_full\_name su Player(full\_name) | OP7 | NodeByLabelScan → MultiNodeIndexSeek | 279044 → 54 | 128,0 → 5,8 | OP7\_before/after.txt |
 
 File: `neo4j/schema/constraints.cql`, `neo4j/schema/indexes_secondary.cql`.
 
