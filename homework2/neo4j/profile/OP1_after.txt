@@ -1,0 +1,39 @@
+================================================================================
+HW2 §4 — PROFILE Neo4j
+--------------------------------------------------------------------------------
+OP:                 OP1
+Fase:               AFTER
+Indice / vincolo:   match_id_unique (UNIQUE Match.game_id)
+Operatore chiave:   NodeUniqueIndexSeek
+Total DB accesses:  7
+Rows (risultato):   1
+Query:              MATCH (m:Match {game_id: 3844761}) RETURN ...
+DBMS:               Neo4j Desktop, Cypher PROFILE → Plan → Text
+Nota:               I ms possono variare (cache); confrontare soprattutto DB Hits.
+================================================================================
+
+Cypher 25
+
+Planner COST
+
+Runtime PIPELINED
+
+Runtime version 2026.10.2
+
+Batch size 128
+
++----------------------+----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------------+
+| Operator             | Id | Details                                                                                            | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Time (ms) | Pipeline            | Indexes Used       |
++----------------------+----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------------+
+| +ProduceResults      |  0 | `m.game_id`, `m.competition_id`, `m.season`, `m.date`, `m.home_goals`, `m.away_goals`              |              1 |    1 |       0 |              0 |                        |           |                     |                    |
+| |                    +----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------------+
+| +Projection          |  1 | cache[m.game_id] AS `m.game_id`, cache[m.away_goals] AS `m.away_goals`, cache[m.date] AS `m.date`, |              1 |    1 |       0 |                |                        |           |                     |                    |
+| |                    |    | cache[m.season] AS `m.season`, cache[m.home_goals] AS `m.home_goals`,                              |                |      |         |                |                        |           |                     |                    |
+| |                    |    | cache[m.competition_id] AS `m.competition_id`                                                      |                |      |         |                |                        |           |                     |                    |
+| |                    +----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------------+
+| +CacheProperties     |  2 | cache[m.away_goals], cache[m.competition_id], cache[m.home_goals], cache[m.season], cache[m.date]  |              1 |    1 |       5 |                |                        |           |                     |                    |
+| |                    +----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+                        |           |                     +--------------------+
+| +NodeUniqueIndexSeek |  3 | UNIQUE m:Match(game_id) WHERE game_id = $autoint_0, cache[m.game_id]                               |              1 |    1 |       2 |            248 |                    2/3 |     1,512 | Fused in Pipeline 0 | match_id_unique: 1 |
++----------------------+----+----------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+-----------+---------------------+--------------------+
+
+Total database accesses: 7, total allocated memory: 312

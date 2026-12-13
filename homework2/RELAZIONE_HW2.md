@@ -82,24 +82,45 @@ Componenti: \[Vincenzo Vitolo, IE22700311\] \[Bruno Castellano, IE22700269\] \[C
 
 ## 4\. Vincoli e indici
 
-**Vincoli definiti**: unicità su Player.player\_id, Club.club\_id e Match.game\_id (equivalente all’unicità di \_id / game\_id in MongoDB). I vincoli UNIQUE in Neo4j creano anche l’indice di supporto usato da NodeUniqueIndexSeek.
+**Vincoli definiti**: unicità su Player.player\_id, Club.club\_id, Match.game\_id e Stadium.name (equivalente all’unicità di \_id / game\_id in MongoDB). I vincoli UNIQUE in Neo4j creano anche l’indice di supporto usato da NodeUniqueIndexSeek / NodeIndexSeek.
 
-Cosa garantiva \$jsonSchema e ora non è più garantito, **e come lo si compensa**: in MongoDB il \$jsonSchema imponeva required e additionalProperties, tipi/pattern sulle date, enum (position, foot, lineup\_type), range (height, capacity, fee\_eur, lat/lon, minuti/cartellini) e coerenza di sotto-documenti (bio, profile, stadium, events). 
+Cosa garantiva \$jsonSchema e ora non è più garantito, **e come lo si compensa**: in MongoDB il \$jsonSchema imponeva required e additionalProperties, tipi/pattern sulle date, enum (position, foot, lineup\_type), range (height, capacity, fee\_eur, lat/lon, minuti/cartellini) e coerenza di sotto-documenti (bio, profile, stadium, events).
 
-In Neo4j i vincoli creati garantiscono l’identità dei nodi (unicità degli id) e non la forma del documento, richiedendo campi, enum, range e pattern. Compenso: controlli in fase di import/ETL e query di audit (neo4j/schema/audit\_checks.cypher). Eseguite su dms: violazioni full\_name, position enum, height range, foot enum, nome club, coerenza Player.club\_id↔PLAYS\_FOR, gol Match \< 0 \= tutte 0\. Il dataset importato rispetta ancora queste regole HW1; Neo4j non le garantisce automaticamente, quindi le verifichiamo con query di controllo.
+In Neo4j i vincoli creati garantiscono l’identità dei nodi (unicità degli id) e non la forma del documento (required annidati, enum, range, pattern). Compenso: controlli in fase di import/ETL e query di audit (`neo4j/schema/audit_checks_sez4_jsonSchema.cypher`), derivate dalle regole \$jsonSchema di HW1.
 
-| Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| match\_game\_id\_unique su Match(game\_id) | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 60006 → 7 | \~27 → \~0.9 | profile/OP1\_before.txt, OP1\_after.txt |
-| match\_comp\_season su Match(competition\_id, season) | OP2 | NodeByLabelScan → NodeIndexSeek | 61901 → 1 | \~54 → \~0.9 | profile/OP2\_before.txt, OP2\_after.txt |
-| player\_club\_id su Player(club\_id) | OP3 | NodeByLabelScan → NodeIndexSeek | 100411 → 209 | \~93 → \~2 | profile/OP3\_before.txt, OP3\_after.txt |
-| club\_competition\_id su Club(competition\_id) | OP4 | NodeByLabelScan → NodeIndexSeek | 31726 → 145 | \~15 → \~0.6 | profile/OP4\_before.txt, OP4\_after.txt |
-| player\_full\_name su Player(full\_name) | OP5 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | \~88 → \~0.5 | profile/OP5\_before.txt, OP5\_after.txt |
-| club\_name su Club(name) | OP6 | NodeByLabelScan → NodeIndexSeek | 58259 → 4 | \~31 → \~0.8 | profile/OP6\_before.txt, OP6\_after.txt |
-| player\_full\_name su Player(full\_name) | OP7 | NodeByLabelScan → NodeIndexSeek | 100305 → 4 | \~88 → \~0.5 | profile/OP7\_before.txt, OP7\_after.txt |
+**Audit** (count violazioni):
+
+| Check | Regola HW1 compensata | Violazioni |
+| :---- | :---- | ---: |
+| P1 | `full_name` obbligatorio / minLength | 39194 |
+| P2 | `position` enum | 0 |
+| P3 | `height_in_cm` range 140–230 | 0 |
+| P4 | `foot` enum | 0 |
+| C1 | `Club.name` obbligatorio | 0 |
+| R2 | al più un `PLAYS_FOR` per Player | 0 |
+| M1 | gol Match >= 0 | 0 |
+
+P1 != 0: nodi `Player` "stub" creati da `EVENT_IN` / stats senza passare da `players.json` (solo `player_id`, senza `full_name`). Le altre regole restano soddisfatte anche se Neo4j non le impone da solo.
+
+**Indici + PROFILE** sulle OP del gruppo (`neo4j/queries/`).
+
+I vincoli UNIQUE (già in `constraints.cql`) forniscono gli indici di supporto per le OP ancorate all’id (OP1 `game_id`, OP3/OP6 `club_id`): PROFILE NodeByLabelScan → NodeUniqueIndexSeek.
+
+Gli **indici secondari RANGE** (`neo4j/schema/indexes_secondary.cql`) non sono vincoli aggiuntivi: non impongono unicità. Ottimizzano i filtri su proprietà diverse dagli id (`competition_id`+`season`, `full_name`, `PLAYED_IN.club_id`). OP4 (geo `point.distance`) non ha un RANGE equality analogo: before = after.
+
+| Indice / vincolo | OP | Operatore prima → dopo | db hits prima → dopo | File PROFILE |
+| :---- | :---- | :---- | :---- | :---- |
+| match\_id\_unique su Match(game\_id) | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 177924 → 7 | OP1\_before/after.txt |
+| match\_comp\_season su Match(competition\_id, season) | OP2 | NodeByLabelScan → NodeIndexSeek | 209520 → 26411 | OP2\_before/after.txt |
+| club\_id\_unique su Club(club\_id) | OP3 | NodeByLabelScan → NodeUniqueIndexSeek | 58772 → 508 | OP3\_before/after.txt |
+| — (geo `point.distance`) | OP4 | RelTypeScan+Filter → uguale | 31347 → 31347 | OP4\_before/after.txt |
+| played\_in\_club\_id su PLAYED\_IN(club\_id) | OP5 | Expand+Filter → DirectedRelationshipIndexSeek | 7775794 → 615498 | OP5\_before/after.txt |
+| club\_id\_unique su Club(club\_id) | OP6 | RelTypeScan → NodeUniqueIndexSeek | 28516 → 22306 | OP6\_before/after.txt |
+| player\_full\_name su Player(full\_name) | OP7 | NodeByLabelScan → MultiNodeIndexSeek | 279044 → 54 | OP7\_before/after.txt |
+
+File: `neo4j/schema/constraints.cql`, `neo4j/schema/indexes_secondary.cql`.
 
  
-
 ## 5\. Query in Cypher
 
 I file delle operazioni si trovano nella cartella : “\\homework2”
