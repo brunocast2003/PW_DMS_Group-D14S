@@ -10,12 +10,12 @@
 //   (query di controllo) rispetto a playersValidator / clubsValidator di HW1.
 //
 // Come usarle:
-//   1. Apri Query sul database Neo4j del progetto
+//   1. Apri Query su `dms`
 //   2. Copia un solo blocco MATCH … RETURN count(…)
 //   3. Annota il numero (idealmente 0; P1 può essere > 0, vedi sotto)
 //   4. Ripeti per ogni check
 //
-// Risultati misurati:
+// Risultati misurati
 //   P1=39194  P2=0  P3=0  P4=0  C1=0  R2=0  M1=0
 // =============================================================================
 
